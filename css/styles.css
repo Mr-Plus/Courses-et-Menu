@@ -148,6 +148,12 @@ p {
   justify-content: center;
 }
 
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .brand-title {
   display: block;
   font-family: var(--font-heading);
@@ -155,6 +161,18 @@ p {
   font-size: 1.35rem;
   color: #FFFFFF;
   letter-spacing: -0.02em;
+}
+
+.app-version-badge {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  padding: 0.08rem 0.42rem;
+  line-height: 1.25;
 }
 
 .brand-subtitle {

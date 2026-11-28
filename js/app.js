@@ -4,7 +4,7 @@
  * et les composants de l'interface.
  */
 
-import { STORAGE_KEY, getEffectiveQuotas, normalizeRecipe } from "./constants.js";
+import { APP_VERSION, STORAGE_KEY, getEffectiveQuotas, normalizeRecipe } from "./constants.js";
 import { initPlannerBarEvents, renderPlannerBar } from "./components/planner-bar.js";
 import { initCatalogEvents, renderCatalog } from "./components/catalog.js";
 import { initBottomBarEvents, renderBottomBar } from "./components/bottom-bar.js";
@@ -212,6 +212,9 @@ function registerServiceWorker() {
 }
 
 async function bootstrap() {
+  const versionEl = document.getElementById("app-version");
+  if (versionEl) versionEl.textContent = APP_VERSION;
+
   loadPersistedState();
 
   initPlannerBarEvents(dom, state, {

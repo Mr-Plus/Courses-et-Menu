@@ -2,6 +2,7 @@
  * Constantes métier, métadonnées nutritionnelles et utilitaires purs.
  */
 
+export const APP_VERSION = "v24";
 export const STORAGE_KEY = "mes-petites-courses-state-v1";
 export const MIN_PRINT_MEAL_SLOTS = 8;
 
