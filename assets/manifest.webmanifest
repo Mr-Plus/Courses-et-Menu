@@ -1,5 +1,5 @@
 {
-  "id": "../",
+  "id": "/Courses-et-Menu/",
   "name": "Courses & Menu",
   "short_name": "Courses & Menu",
   "description": "Composez votre menu équilibré de la semaine et générez votre liste de courses par rayon.",
@@ -13,12 +13,6 @@
   "theme_color": "#DC2626",
   "categories": ["food", "lifestyle", "shopping"],
   "icons": [
-    {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
     {
       "src": "icon-192.png",
       "sizes": "192x192",
