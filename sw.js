@@ -1,4 +1,4 @@
-const CACHE_NAME = "mes-petites-courses-v20";
+const CACHE_NAME = "mes-petites-courses-v21";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

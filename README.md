@@ -36,6 +36,5 @@ Application web (PWA) pour composer ses menus équilibrés de la semaine et gén
 │   └── pdf-print.js                 # Générateur PDF A4 autonome (8 fiches menu / page)
 ├── index.html                       # Point d'entrée HTML
 ├── sw.js                            # Service Worker hors-ligne
-├── netlify.toml                     # Configuration Netlify (headers & redirections)
 └── README.md                        # Documentation du projet
 ```
