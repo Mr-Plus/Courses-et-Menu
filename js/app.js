@@ -200,10 +200,14 @@ async function loadRecipesDatabase() {
 }
 
 function registerServiceWorker() {
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    });
+  if (!("serviceWorker" in navigator)) return;
+  const doRegister = () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+  };
+  if (document.readyState === "complete") {
+    doRegister();
+  } else {
+    window.addEventListener("load", doRegister, { once: true });
   }
 }
 
