@@ -413,6 +413,8 @@ export function generateMenuPdfBytes({ selectedDishes, preparedDishIds, totalIng
                 ? { bg: "#ECFDF5", border: "#A7F3D0", text: "#065F46" }
                 : lowerTag === "one-pot"
                 ? { bg: "#FFF7ED", border: "#FED7AA", text: "#9A3412" }
+                : lowerTag === "air fryer" || lowerTag === "airfryer"
+                ? { bg: "#F0F9FF", border: "#BAE6FD", text: "#0369A1" }
                 : { bg: "#EEF2FF", border: "#C7D2FE", text: "#3730A3" };
             const textW = ctx.measureText(tag).width;
             const tagW = textW + 24;

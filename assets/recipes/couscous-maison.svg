@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="25%" r="85%">
+      <stop offset="0%" stop-color="#E8F8F0"/>
+      <stop offset="100%" stop-color="#D1F0E0"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#3B241E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="160" height="160" rx="18" fill="url(#bg)"/>
+  <circle cx="80" cy="84" r="56" fill="#FFFFFF" opacity="0.35"/>
+  <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65">
+    <path d="M64 34 C61 26, 68 20, 64 14"/>
+    <path d="M82 29 C79 21, 86 15, 82 9"/>
+    <path d="M100 35 C97 27, 104 21, 100 15"/>
+  </g>
+  <g filter="url(#sh)">
+    <!-- Assiette creuse -->
+    <ellipse cx="80" cy="96" rx="52" ry="30" fill="#FFFDF9"/>
+    <ellipse cx="80" cy="84" rx="52" ry="22" fill="#EDE3D8"/>
+    <!-- Dôme de semoule -->
+    <path d="M36 86 C36 58, 124 58, 124 86 C112 96, 48 96, 36 86 Z" fill="#F2D48B"/>
+    <ellipse cx="80" cy="76" rx="34" ry="14" fill="#F7DF9E"/>
+    <!-- Bouillon tomate au centre -->
+    <ellipse cx="80" cy="76" rx="26" ry="11" fill="#C95932" opacity="0.88"/>
+    <!-- Morceau de poulet -->
+    <ellipse cx="66" cy="72" rx="11" ry="6.5" fill="#C98A4B" transform="rotate(-12 66 72)"/>
+    <!-- Merguez -->
+    <path d="M84 68 C94 64, 102 68, 106 74" stroke="#9E2F1E" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <!-- Carottes -->
+    <rect x="62" y="80" width="12" height="5" rx="2.5" fill="#E87A2B" transform="rotate(14 68 82)"/>
+    <rect x="86" y="79" width="11" height="5" rx="2.5" fill="#E87A2B" transform="rotate(-16 91 81)"/>
+    <!-- Courgette -->
+    <circle cx="77" cy="77" r="5" fill="#4D9E49"/>
+    <circle cx="77" cy="77" r="3" fill="#B8E09B"/>
+    <!-- Pois chiches -->
+    <circle cx="57" cy="78" r="3.4" fill="#E8C27A"/>
+    <circle cx="72" cy="84" r="3.2" fill="#E8C27A"/>
+    <circle cx="96" cy="77" r="3.2" fill="#E8C27A"/>
+    <circle cx="84" cy="85" r="3.3" fill="#E8C27A"/>
+    <!-- Grain de semoule -->
+    <g fill="#D9A84E" opacity="0.6">
+      <circle cx="46" cy="84" r="1.5"/>
+      <circle cx="52" cy="88" r="1.5"/>
+      <circle cx="108" cy="86" r="1.5"/>
+      <circle cx="114" cy="82" r="1.5"/>
+    </g>
+  </g>
+</svg>

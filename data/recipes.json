@@ -1,7 +1,7 @@
 {
   "$schema": "https://menu-nutrition.app/schemas/recipes-db-v1.json",
   "description": "Base de données des plats de l'application Menu. Éditez ce fichier directement avant de glisser le dossier sur Netlify.",
-  "updatedAt": "2026-11-14",
+  "updatedAt": "2026-12-26",
   "recipes": [
     {
       "id": "soupe-butternut",
@@ -290,7 +290,10 @@
           "detail": "200 g de blé (type Ebly)"
         }
       ],
-      "image": "./assets/recipes/tomates-courgettes-farcies.svg"
+      "image": "./assets/recipes/tomates-courgettes-farcies.svg",
+      "tags": [
+        "Air fryer"
+      ]
     },
     {
       "id": "curry-poulet-express",
@@ -531,7 +534,10 @@
           "detail": "Vinaigrette (et filet de miel)"
         }
       ],
-      "image": "./assets/recipes/salade-chevre-chaud.svg"
+      "image": "./assets/recipes/salade-chevre-chaud.svg",
+      "tags": [
+        "Air fryer"
+      ]
     },
     {
       "id": "poelee-haricots-verts-lardons-boeuf",
@@ -897,7 +903,10 @@
           "detail": "20 g de beurre pour la semoule"
         }
       ],
-      "image": "./assets/recipes/cordon-bleu-semoule.svg"
+      "image": "./assets/recipes/cordon-bleu-semoule.svg",
+      "tags": [
+        "Air fryer"
+      ]
     },
     {
       "id": "crepes-salees",
@@ -1085,7 +1094,10 @@
           "detail": "200 g de cheddar ou emmental râpé"
         }
       ],
-      "image": "./assets/recipes/quesadillas-jambon-fromage.svg"
+      "image": "./assets/recipes/quesadillas-jambon-fromage.svg",
+      "tags": [
+        "Air fryer"
+      ]
     },
     {
       "id": "pates-carbonara-simples",
@@ -1175,7 +1187,10 @@
           "detail": "100 g de fromage râpé (ou béchamel rapide)"
         }
       ],
-      "image": "./assets/recipes/croque-monsieur.svg"
+      "image": "./assets/recipes/croque-monsieur.svg",
+      "tags": [
+        "Air fryer"
+      ]
     },
     {
       "id": "quiche-lorraine-express",
@@ -1443,7 +1458,10 @@
           "detail": "1 oignon"
         }
       ],
-      "image": "./assets/recipes/escalopes-dinde-panees-riz-tomate.svg"
+      "image": "./assets/recipes/escalopes-dinde-panees-riz-tomate.svg",
+      "tags": [
+        "Air fryer"
+      ]
     },
     {
       "id": "fajitas-poulet-haricots-rouges",
@@ -3336,6 +3354,240 @@
         "Cookeo"
       ],
       "image": "./assets/recipes/cookeo-jardiniere-legumes-saucisses.svg"
+    },
+    {
+      "id": "nouilles-sautees-chinoises-boeuf",
+      "name": "Nouilles sautées chinoises au bœuf",
+      "category": "B",
+      "score": 76,
+      "proteinLevel": "Élevé (32g/pers.)",
+      "fatSugarNote": "Bœuf maigre • Légumes croquants & soja",
+      "nutritionHighlight": "Lamelles de bœuf, nouilles sautées, carottes & brocolis",
+      "rawDescription": "450 g de bœuf (bavette ou rumsteck) + 300 g de nouilles chinoises + 300 g de carottes + 400 g de brocolis + 1 oignon + 2 gousses d'ail + 4 c. à soupe de sauce soja",
+      "ingredients": [
+        {
+          "key": "boeuf-bavette",
+          "name": "Bœuf en lamelles (bavette ou rumsteck)",
+          "qty": 450,
+          "unit": "g",
+          "aisle": "Boucherie & Volaille",
+          "detail": "450 g de bœuf (bavette ou rumsteck) en fines lamelles"
+        },
+        {
+          "key": "nouilles-chinoises",
+          "name": "Nouilles chinoises (blé ou œufs)",
+          "qty": 300,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "300 g de nouilles chinoises"
+        },
+        {
+          "key": "carottes",
+          "name": "Carottes",
+          "qty": 300,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "300 g de carottes en fins bâtonnets"
+        },
+        {
+          "key": "brocolis",
+          "name": "Brocolis",
+          "qty": 400,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "400 g de brocolis en fleurettes"
+        },
+        {
+          "key": "oignon",
+          "name": "Oignon",
+          "qty": 1,
+          "unit": "pièce",
+          "aisle": "Fruits & Légumes",
+          "detail": "1 oignon émincé"
+        },
+        {
+          "key": "ail",
+          "name": "Gousse d'ail",
+          "qty": 2,
+          "unit": "gousse",
+          "aisle": "Fruits & Légumes",
+          "detail": "2 gousses d'ail hachées"
+        },
+        {
+          "key": "sauce-soja",
+          "name": "Sauce soja",
+          "qty": 4,
+          "unit": "c. à soupe",
+          "aisle": "Épicerie Salée",
+          "detail": "4 c. à soupe de sauce soja"
+        }
+      ],
+      "image": "./assets/recipes/nouilles-sautees-chinoises-boeuf.svg"
+    },
+    {
+      "id": "burger-maison-frites",
+      "name": "Burger maison & frites",
+      "category": "D",
+      "score": 38,
+      "proteinLevel": "Élevé (30g/pers.)",
+      "fatSugarNote": "Buns + cheddar • Frites au air fryer (moins gras)",
+      "nutritionHighlight": "4 burgers maison & frites croustillantes au air fryer",
+      "rawDescription": "4 pains à burger + 4 steaks hachés (~500 g) + 4 tranches de cheddar + 2 tomates + 150 g de salade verte + 1 oignon rouge + 800 g de pommes de terre",
+      "ingredients": [
+        {
+          "key": "pains-burger",
+          "name": "Pains à burger",
+          "qty": 4,
+          "unit": "pièces",
+          "aisle": "Boulangerie & Pains",
+          "detail": "4 pains à burger"
+        },
+        {
+          "key": "steaks-haches",
+          "name": "Steaks hachés 15% MG",
+          "qty": 4,
+          "unit": "pièces",
+          "aisle": "Boucherie & Volaille",
+          "detail": "4 steaks hachés (~500 g)"
+        },
+        {
+          "key": "cheddar-tranches",
+          "name": "Cheddar en tranches",
+          "qty": 4,
+          "unit": "tranches",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "4 tranches de cheddar"
+        },
+        {
+          "key": "tomates",
+          "name": "Tomates",
+          "qty": 2,
+          "unit": "pièces",
+          "aisle": "Fruits & Légumes",
+          "detail": "2 tomates en rondelles"
+        },
+        {
+          "key": "salade-verte",
+          "name": "Salade verte / mesclun",
+          "qty": 150,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "Quelques feuilles de salade (~150 g)"
+        },
+        {
+          "key": "oignon",
+          "name": "Oignon",
+          "qty": 1,
+          "unit": "pièce",
+          "aisle": "Fruits & Légumes",
+          "detail": "1 oignon rouge émincé"
+        },
+        {
+          "key": "pommes-de-terre",
+          "name": "Pommes de terre",
+          "qty": 800,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "800 g de pommes de terre spéciales frites (air fryer)"
+        }
+      ],
+      "tags": [
+        "Air fryer"
+      ],
+      "image": "./assets/recipes/burger-maison-frites.svg"
+    },
+    {
+      "id": "couscous-maison",
+      "name": "Couscous maison",
+      "category": "A",
+      "score": 83,
+      "proteinLevel": "Élevé (36g/pers.)",
+      "fatSugarNote": "Riche en légumes & fibres • Pois chiches & épices",
+      "nutritionHighlight": "Semoule, poulet, merguez, pois chiches & légumes mijotés",
+      "rawDescription": "300 g de semoule de blé + 4 pilons ou cuisses de poulet + 4 merguez + 400 g de pois chiches + 300 g de carottes + 2 courgettes + 1 oignon + 400 g de coulis de tomate + 1 cube de bouillon + 1 c. à soupe d'épices à couscous",
+      "ingredients": [
+        {
+          "key": "semoule-ble",
+          "name": "Semoule de blé",
+          "qty": 300,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "300 g de semoule de blé moyenne"
+        },
+        {
+          "key": "cuisses-poulet",
+          "name": "Pilons ou cuisses de poulet",
+          "qty": 4,
+          "unit": "pièces",
+          "aisle": "Boucherie & Volaille",
+          "detail": "4 pilons ou cuisses de poulet"
+        },
+        {
+          "key": "merguez",
+          "name": "Merguez",
+          "qty": 4,
+          "unit": "pièces",
+          "aisle": "Boucherie & Volaille",
+          "detail": "4 merguez"
+        },
+        {
+          "key": "pois-chiches",
+          "name": "Pois chiches (boîte égouttée)",
+          "qty": 400,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "400 g de pois chiches cuits"
+        },
+        {
+          "key": "carottes",
+          "name": "Carottes",
+          "qty": 300,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "300 g de carottes"
+        },
+        {
+          "key": "courgettes",
+          "name": "Courgettes",
+          "qty": 2,
+          "unit": "pièces",
+          "aisle": "Fruits & Légumes",
+          "detail": "2 courgettes"
+        },
+        {
+          "key": "oignon",
+          "name": "Oignon",
+          "qty": 1,
+          "unit": "pièce",
+          "aisle": "Fruits & Légumes",
+          "detail": "1 oignon"
+        },
+        {
+          "key": "coulis-tomate",
+          "name": "Coulis de tomate",
+          "qty": 400,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "400 g de coulis de tomate"
+        },
+        {
+          "key": "bouillon-legumes",
+          "name": "Bouillon de légumes",
+          "qty": 1,
+          "unit": "cube",
+          "aisle": "Épicerie Salée",
+          "detail": "1 cube de bouillon de légumes"
+        },
+        {
+          "key": "epices-couscous",
+          "name": "Épices à couscous (ras el hanout)",
+          "qty": 1,
+          "unit": "c. à soupe",
+          "aisle": "Épicerie Salée",
+          "detail": "1 c. à soupe de ras el hanout"
+        }
+      ],
+      "image": "./assets/recipes/couscous-maison.svg"
     }
   ]
 }

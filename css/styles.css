@@ -1160,6 +1160,12 @@ p {
   border: 1px solid #FED7AA;
 }
 
+.dish-tag-airfryer {
+  background-color: #F0F9FF;
+  color: #0369A1;
+  border: 1px solid #BAE6FD;
+}
+
 .dish-macros {
   display: flex;
   flex-wrap: wrap;
@@ -2797,6 +2803,74 @@ dialog::backdrop {
 /* Espacement inférieur harmonisé selon l'onglet (évite le double padding A/B/C/D) */
 .tab-panel-body:has(> .category-section) {
   padding-bottom: 0;
+}
+
+/* Légende compacte des icônes de tags (Végétarien, Cookeo, One-pot, Air fryer) */
+.tags-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.7rem;
+  margin-bottom: 0.85rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+
+.tags-legend-grid-span {
+  grid-column: 1 / -1;
+  margin-bottom: 0.25rem;
+  background: var(--bg-subtle);
+}
+
+.tags-legend-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tags-legend-item .dish-tag-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+
+.tags-legend-item .dish-tag-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Chips de filtre par tag enrichies avec la même icône que les cartes */
+.search-chip-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-left: 0.35rem;
+}
+
+.search-chip-icon {
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+}
+
+.search-chip-icon svg {
+  width: 12px;
+  height: 12px;
 }
 
 .tab-panel-body > .category-section:last-child {

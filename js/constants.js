@@ -2,7 +2,7 @@
  * Constantes métier, métadonnées nutritionnelles et utilitaires purs.
  */
 
-export const APP_VERSION = "v25";
+export const APP_VERSION = "v29";
 export const STORAGE_KEY = "mes-petites-courses-state-v1";
 export const MIN_PRINT_MEAL_SLOTS = 8;
 
@@ -54,6 +54,18 @@ export const CATEGORIES_META = {
 };
 
 /**
+ * Normalise une chaîne pour une recherche insensible aux accents, à la casse et aux ligatures (œ/æ)
+ */
+export function normalizeSearchText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+/**
  * Normalise une chaîne pour générer un identifiant d'ingrédient ou de plat sans accents
  */
 export function slugify(str) {
@@ -97,6 +109,12 @@ export function normalizeRecipe(raw) {
     raw.rawDescription ||
     ingredients.map((i) => `${i.qty} ${i.unit} de ${i.name.toLowerCase()}`).join(" + ");
 
+  const tags = Array.isArray(raw.tags) ? raw.tags.map(String) : [];
+  const nutritionHighlight = raw.nutritionHighlight || name;
+  const searchText = normalizeSearchText(
+    [name, rawDescription, nutritionHighlight, ...tags, ...ingredients.map((i) => i.name)].join(" ")
+  );
+
   return {
     id,
     name,
@@ -104,10 +122,11 @@ export function normalizeRecipe(raw) {
     score,
     proteinLevel: raw.proteinLevel || meta.defaultProtein,
     fatSugarNote: raw.fatSugarNote || meta.defaultFatSugar,
-    nutritionHighlight: raw.nutritionHighlight || name,
+    nutritionHighlight,
     rawDescription,
+    searchText,
     image: raw.image ? String(raw.image).trim() : "",
-    tags: Array.isArray(raw.tags) ? raw.tags.map(String) : [],
+    tags,
     ingredients
   };
 }

@@ -4,7 +4,7 @@ Application web (PWA) pour composer ses menus équilibrés de la semaine et gén
 
 ## Fonctionnalités principales
 
-- **Catalogue classé par score nutritionnel (A à D)** : 62 recettes avec note sur 100 colorée, niveau de protéines et tags (`Cookeo`, `Végétarien`, `One-pot`).
+- **Catalogue classé par score nutritionnel (A à D)** : 65 recettes avec note sur 100 colorée, niveau de protéines et tags (`Cookeo`, `Végétarien`, `One-pot`, `Air fryer`).
 - **Recherche et filtre visuel** : barre de recherche sticky et sélecteur déroulant par catégorie (A, B, C, D) ou par tag.
 - **Planification & quotas** : choix du nombre de plats et de personnes, suggestion équilibrée automatique et règles de quotas personnalisables.
 - **Résumé, impression & PDF** : agrégation des ingrédients par rayon avec détail par recette, export PDF A4 (liste de courses et fiches menu 8 blocs par page avec tags et dates à compléter) et export structuré pour IA.

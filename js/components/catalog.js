@@ -6,7 +6,7 @@
  * - Cartes recette horizontales : visuel à gauche + contenu à droite
  */
 
-import { CATEGORIES_META, getEffectiveQuotas } from "../constants.js";
+import { CATEGORIES_META, getEffectiveQuotas, normalizeSearchText } from "../constants.js";
 
 const INFINITY_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="icon-xs" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>`;
 
@@ -40,20 +40,63 @@ const ONEPOT_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
   <line x1="3" y1="11" x2="21" y2="11"/>
 </svg>`;
 
+// Icône friteuse sans huile (Air fryer)
+const AIRFRYER_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <rect x="4" y="3" width="16" height="18" rx="4"/>
+  <circle cx="12" cy="7.5" r="1.4" fill="currentColor" stroke="none"/>
+  <line x1="4" y1="11.5" x2="20" y2="11.5"/>
+  <path d="M9.5 15.5h5"/>
+  <path d="M12 15.5v2.5"/>
+</svg>`;
+
+const TAG_ICONS_META = [
+  { key: "végétarien", aliases: ["végétarien", "vegetarien"], label: "Végétarien", className: "dish-tag-veg", svg: LEAF_SVG },
+  { key: "cookeo", aliases: ["cookeo"], label: "Cookeo", className: "dish-appliance-tag", svg: COOKEO_SVG },
+  { key: "one-pot", aliases: ["one-pot"], label: "One-pot", className: "dish-tag-onepot", svg: ONEPOT_SVG },
+  { key: "air fryer", aliases: ["air fryer", "airfryer"], label: "Air fryer", className: "dish-tag-airfryer", svg: AIRFRYER_SVG }
+];
+
+function getTagMeta(tag) {
+  const lowerTag = String(tag || "").toLowerCase();
+  return TAG_ICONS_META.find((item) => item.aliases.includes(lowerTag)) || null;
+}
+
+function renderTagsLegendHtml({ spanGrid = false } = {}) {
+  return `
+    <div class="tags-legend${spanGrid ? " tags-legend-grid-span" : ""}" role="note" aria-label="Légende des icônes">
+      <ul class="tags-legend-list">
+        ${TAG_ICONS_META.map(
+          (item) => `
+          <li class="tags-legend-item">
+            <span class="dish-tag-icon ${item.className}" aria-hidden="true">${item.svg}</span>
+            <span>${item.label}</span>
+          </li>`
+        ).join("")}
+      </ul>
+    </div>
+  `;
+}
+
+function enhanceSearchTagChips(dom) {
+  if (!dom.searchFilterChips) return;
+  dom.searchFilterChips.querySelectorAll('.search-chip-tag[data-filter^="TAG:"]').forEach((chip) => {
+    if (chip.dataset.iconEnhanced === "true") return;
+    const tag = chip.dataset.filter.slice(4);
+    const meta = getTagMeta(tag);
+    if (!meta) return;
+    chip.innerHTML = `<span class="dish-tag-icon search-chip-icon ${meta.className}" aria-hidden="true">${meta.svg}</span><span>${meta.label}</span>`;
+    chip.dataset.iconEnhanced = "true";
+  });
+}
+
 function renderDishCardHtml(dish, { isSelected, isLocked, showCategoryBadge = false }) {
   const tags = Array.isArray(dish.tags) ? dish.tags : [];
   const tagsHtml = tags.length
     ? `<div class="dish-card-tags">${tags
         .map((tag) => {
-          const lowerTag = tag.toLowerCase();
-          if (lowerTag === "cookeo") {
-            return `<span class="dish-tag-icon dish-appliance-tag" role="img" aria-label="Cookeo" title="Cookeo">${COOKEO_SVG}</span>`;
-          }
-          if (lowerTag === "végétarien" || lowerTag === "vegetarien") {
-            return `<span class="dish-tag-icon dish-tag-veg" role="img" aria-label="Végétarien" title="Végétarien">${LEAF_SVG}</span>`;
-          }
-          if (lowerTag === "one-pot") {
-            return `<span class="dish-tag-icon dish-tag-onepot" role="img" aria-label="One-pot" title="One-pot">${ONEPOT_SVG}</span>`;
+          const meta = getTagMeta(tag);
+          if (meta) {
+            return `<span class="dish-tag-icon ${meta.className}" role="img" aria-label="${meta.label}" title="${meta.label}">${meta.svg}</span>`;
           }
           return `<span class="dish-tag dish-appliance-tag">${tag}</span>`;
         })
@@ -161,6 +204,8 @@ function renderCategoryTabPanel(catCode, dom, state, quotas, counts) {
           <span class="category-quota-pill ${meta.quotaTagClass}" aria-label="${quotaAriaLabel}">${quotaPillHtml}</span>
         </div>
 
+        ${renderTagsLegendHtml()}
+
         <div class="dishes-grid">
           ${cardsHtml || `<div class="empty-state-box">Aucun plat dans cette catégorie.</div>`}
         </div>
@@ -172,7 +217,7 @@ function renderCategoryTabPanel(catCode, dom, state, quotas, counts) {
 function renderSearchPanel(dom, state, quotas, counts) {
   if (!dom.searchResultsContainer) return;
 
-  const query = state.searchQuery.trim().toLowerCase();
+  const query = normalizeSearchText(state.searchQuery.trim());
   const isTagFilter = state.activeFilter.startsWith("TAG:");
   const activeTag = isTagFilter ? state.activeFilter.slice(4) : null;
 
@@ -184,12 +229,17 @@ function renderSearchPanel(dom, state, quotas, counts) {
       return false;
     }
     if (!query) return true;
-    return (
-      dish.name.toLowerCase().includes(query) ||
-      dish.rawDescription.toLowerCase().includes(query) ||
-      (dish.nutritionHighlight && dish.nutritionHighlight.toLowerCase().includes(query)) ||
-      (Array.isArray(dish.tags) && dish.tags.some((t) => t.toLowerCase().includes(query)))
-    );
+    const haystack =
+      dish.searchText ||
+      normalizeSearchText(
+        [
+          dish.name,
+          dish.rawDescription,
+          dish.nutritionHighlight || "",
+          ...(Array.isArray(dish.tags) ? dish.tags : [])
+        ].join(" ")
+      );
+    return haystack.includes(query);
   });
 
   if (dom.searchResultsCount) {
@@ -238,11 +288,16 @@ function renderSettingsSelectedList(dom, state) {
     return;
   }
 
-  dom.settingsSelectedList.innerHTML = selectedDishes
-    .map((dish) =>
-      renderDishCardHtml(dish, { isSelected: true, isLocked: false, showCategoryBadge: false })
-    )
-    .join("");
+  const hasAnyTag = selectedDishes.some((d) => Array.isArray(d.tags) && d.tags.length > 0);
+  const legendHtml = hasAnyTag ? renderTagsLegendHtml({ spanGrid: true }) : "";
+
+  dom.settingsSelectedList.innerHTML =
+    legendHtml +
+    selectedDishes
+      .map((dish) =>
+        renderDishCardHtml(dish, { isSelected: true, isLocked: false, showCategoryBadge: false })
+      )
+      .join("");
 }
 
 export function renderCatalog(dom, state, getSelectedCountsByCategory) {
@@ -266,6 +321,8 @@ export function initCatalogEvents(
   state,
   { getSelectedCountsByCategory, onDishToggled, onFilterChange }
 ) {
+  enhanceSearchTagChips(dom);
+
   if (dom.dishSearchInput) {
     dom.dishSearchInput.addEventListener("input", (e) => {
       state.searchQuery = e.target.value;
