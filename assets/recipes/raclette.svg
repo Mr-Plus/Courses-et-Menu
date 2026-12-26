@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="25%" r="85%">
+      <stop offset="0%" stop-color="#FDECEC"/>
+      <stop offset="100%" stop-color="#F9D6D6"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#3B241E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="160" height="160" rx="18" fill="url(#bg)"/>
+  <circle cx="80" cy="84" r="56" fill="#FFFFFF" opacity="0.35"/>
+  <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.65">
+    <path d="M62 34 C59 26, 66 20, 62 14"/>
+    <path d="M80 30 C77 22, 84 16, 80 10"/>
+    <path d="M98 34 C95 26, 102 20, 98 14"/>
+  </g>
+  <g filter="url(#sh)">
+    <circle cx="80" cy="86" r="48" fill="#FFFDF9"/>
+    <ellipse cx="60" cy="92" rx="18" ry="13" fill="#E2BA6F"/>
+    <ellipse cx="88" cy="96" rx="17" ry="12" fill="#D9AB5E"/>
+    <ellipse cx="98" cy="72" rx="15" ry="10" fill="#C76762"/>
+    <path d="M44 68 C58 58, 92 56, 106 68 L100 90 C84 102, 70 76, 56 96 Z" fill="#F8D25A"/>
+    <path d="M52 70 C66 64, 84 64, 96 70" stroke="#FFF2B8" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="62" cy="76" r="3" fill="#E5B23A"/>
+    <circle cx="88" cy="80" r="3.5" fill="#E5B23A"/>
+  </g>
+</svg>

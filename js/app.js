@@ -1,10 +1,11 @@
 /**
- * Point d'entrée de Courses & Menu :
- * Orchestre l'état global, le chargement de `data/recipes.json`, la persistance locale
- * et les composants de l'interface.
+ * Point d'entrée de Courses & Menu (v25) :
+ * Orchestre l'état global, le chargement de `data/recipes.json`, la persistance locale,
+ * la navigation par onglets (A / B / C / D / Recherche / Choix & Quotas) et les composants.
  */
 
 import { APP_VERSION, STORAGE_KEY, getEffectiveQuotas, normalizeRecipe } from "./constants.js";
+import { initTabsEvents } from "./components/tabs.js";
 import { initPlannerBarEvents, renderPlannerBar } from "./components/planner-bar.js";
 import { initCatalogEvents, renderCatalog } from "./components/catalog.js";
 import { initBottomBarEvents, renderBottomBar } from "./components/bottom-bar.js";
@@ -16,8 +17,8 @@ import {
 import { initPwaInstall } from "./components/pwa-install.js";
 
 const state = {
+  activeTab: "settings",
   targetMeals: 4,
-  peopleCount: 2,
   strictQuotas: true,
   customQuotas: { A: null, B: 3, C: 1, D: 1 },
   activeFilter: "ALL",
@@ -35,30 +36,33 @@ const state = {
 };
 
 const dom = {
+  mainTablist: document.getElementById("main-tablist"),
+  tabButtons: document.querySelectorAll("#main-tablist [role='tab']"),
+  tabPanels: document.querySelectorAll(".tab-panels-host > [role='tabpanel']"),
+  tabPanelsHost: document.querySelector(".tab-panels-host"),
+  categoryPanels: {
+    A: document.getElementById("category-panel-A"),
+    B: document.getElementById("category-panel-B"),
+    C: document.getElementById("category-panel-C"),
+    D: document.getElementById("category-panel-D")
+  },
+  searchResultsContainer: document.getElementById("search-results-container"),
+  searchResultsCount: document.getElementById("search-results-count"),
+  searchFilterChips: document.getElementById("search-filter-chips"),
+  settingsSelectedList: document.getElementById("settings-selected-list"),
+  settingsSelectedCount: document.getElementById("settings-selected-count"),
+  globalQuotaAlertWrap: document.getElementById("global-quota-alert-wrap"),
+  quotaAlertBanner: document.getElementById("quota-alert-banner"),
   bottomBarCount: document.getElementById("bottom-bar-count"),
   bottomBarQuotas: document.getElementById("bottom-bar-quotas"),
   customDaysValue: document.getElementById("custom-days-value"),
   btnDaysMinus: document.getElementById("btn-days-minus"),
   btnDaysPlus: document.getElementById("btn-days-plus"),
-  customPeopleValue: document.getElementById("custom-people-value"),
-  btnPeopleMinus: document.getElementById("btn-people-minus"),
-  btnPeoplePlus: document.getElementById("btn-people-plus"),
   strictModeCheckbox: document.getElementById("strict-mode-checkbox"),
-  btnQuotasDetails: document.getElementById("btn-quotas-details"),
-  quotasTriggerLabel: document.getElementById("quotas-trigger-label"),
-  quotasDetailsPanel: document.getElementById("quotas-details-panel"),
   quotasDetailsMeals: document.getElementById("quotas-details-meals"),
   quotasDetailsGrid: document.getElementById("quotas-details-grid"),
-  quotaAlertBanner: document.getElementById("quota-alert-banner"),
   totalDishesCount: document.getElementById("total-dishes-count"),
-  dishesCategoriesContainer: document.getElementById("dishes-categories-container"),
   dishSearchInput: document.getElementById("dish-search"),
-  categoryFilterDropdown: document.getElementById("category-filter-dropdown"),
-  categoryFilterTrigger: document.getElementById("category-filter-trigger"),
-  categoryTriggerIndicator: document.getElementById("category-trigger-indicator"),
-  categoryTriggerLabel: document.getElementById("category-trigger-label"),
-  categoryFilterMenu: document.getElementById("category-filter-menu"),
-  categoryFilterOptions: document.querySelectorAll(".category-dropdown-option"),
   selectedMealsCount: document.getElementById("selected-meals-count"),
   selectedMealsList: document.getElementById("selected-meals-list"),
   shoppingStatusSubtitle: document.getElementById("shopping-status-subtitle"),
@@ -86,9 +90,6 @@ function loadPersistedState() {
     const saved = JSON.parse(raw);
     if (Number.isFinite(Number(saved.targetMeals)) && saved.targetMeals >= 1) {
       state.targetMeals = Number(saved.targetMeals);
-    }
-    if (Number.isFinite(Number(saved.peopleCount)) && saved.peopleCount >= 1) {
-      state.peopleCount = Number(saved.peopleCount);
     }
     if (typeof saved.strictQuotas === "boolean") {
       state.strictQuotas = saved.strictQuotas;
@@ -121,7 +122,6 @@ function savePersistedState() {
       STORAGE_KEY,
       JSON.stringify({
         targetMeals: state.targetMeals,
-        peopleCount: state.peopleCount,
         strictQuotas: state.strictQuotas,
         customQuotas: state.customQuotas,
         selectedDishIds: Array.from(state.selectedDishIds),
@@ -145,7 +145,7 @@ function getSelectedCountsByCategory() {
 
 function renderAll() {
   savePersistedState();
-  renderPlannerBar(dom, state);
+  renderPlannerBar(dom, state, getSelectedCountsByCategory);
   renderBottomBar(dom, state, getSelectedCountsByCategory);
   renderCatalog(dom, state, getSelectedCountsByCategory);
   renderShoppingPopupContent(dom, state, savePersistedState);
@@ -217,6 +217,17 @@ async function bootstrap() {
 
   loadPersistedState();
 
+  initTabsEvents(dom, state, {
+    onTabChange: (tabId) => {
+      if (tabId === "search" && dom.dishSearchInput) {
+        setTimeout(() => dom.dishSearchInput.focus({ preventScroll: true }), 40);
+      }
+      if (state.quotaAlertMessage && tabId !== state.activeTab) {
+        state.quotaAlertMessage = "";
+      }
+    }
+  });
+
   initPlannerBarEvents(dom, state, {
     onStateChange: renderAll,
     onAutoSuggest: autoSuggestBalancedMenu
@@ -230,7 +241,7 @@ async function bootstrap() {
     },
     onFilterChange: (isQuotaAlert = false) => {
       if (isQuotaAlert) {
-        renderPlannerBar(dom, state);
+        renderPlannerBar(dom, state, getSelectedCountsByCategory);
       } else {
         renderCatalog(dom, state, getSelectedCountsByCategory);
       }
@@ -247,19 +258,21 @@ async function bootstrap() {
   initPwaInstall(dom);
   registerServiceWorker();
 
-  const toolbar = document.querySelector(".catalog-toolbar");
-  if (toolbar) {
-    const syncToolbarHeight = () => {
+  // Synchronise la hauteur de la barre d'onglets sticky pour le bandeau de catégorie
+  const tabsNav = document.querySelector(".app-tabs-nav");
+  if (tabsNav) {
+    const syncTabsHeight = () => {
       document.documentElement.style.setProperty(
-        "--catalog-toolbar-height",
-        `${toolbar.offsetHeight}px`
+        "--app-tabs-height",
+        `${tabsNav.offsetHeight}px`
       );
     };
-    syncToolbarHeight();
+    syncTabsHeight();
     if (typeof ResizeObserver === "function") {
-      new ResizeObserver(syncToolbarHeight).observe(toolbar);
+      new ResizeObserver(syncTabsHeight).observe(tabsNav);
     }
   }
+
   await loadRecipesDatabase();
   renderAll();
 }

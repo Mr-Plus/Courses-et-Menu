@@ -2,7 +2,7 @@
  * Constantes métier, métadonnées nutritionnelles et utilitaires purs.
  */
 
-export const APP_VERSION = "v24";
+export const APP_VERSION = "v25";
 export const STORAGE_KEY = "mes-petites-courses-state-v1";
 export const MIN_PRINT_MEAL_SLOTS = 8;
 
@@ -106,6 +106,7 @@ export function normalizeRecipe(raw) {
     fatSugarNote: raw.fatSugarNote || meta.defaultFatSugar,
     nutritionHighlight: raw.nutritionHighlight || name,
     rawDescription,
+    image: raw.image ? String(raw.image).trim() : "",
     tags: Array.isArray(raw.tags) ? raw.tags.map(String) : [],
     ingredients
   };

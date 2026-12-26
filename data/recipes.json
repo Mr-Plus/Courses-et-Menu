@@ -56,7 +56,8 @@
       ],
       "tags": [
         "Végétarien"
-      ]
+      ],
+      "image": "./assets/recipes/soupe-butternut.svg"
     },
     {
       "id": "puree-parmentiere-chou-fleur",
@@ -100,7 +101,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "100 g de gruyère râpé"
         }
-      ]
+      ],
+      "image": "./assets/recipes/puree-parmentiere-chou-fleur.svg"
     },
     {
       "id": "chili-con-carne-rapide",
@@ -152,7 +154,8 @@
           "aisle": "Épicerie Salée",
           "detail": "250 g de riz d'accompagnement"
         }
-      ]
+      ],
+      "image": "./assets/recipes/chili-con-carne-rapide.svg"
     },
     {
       "id": "salade-carottes-rapees-complete",
@@ -196,7 +199,8 @@
           "aisle": "Épicerie Salée",
           "detail": "Assaisonnement vinaigrette"
         }
-      ]
+      ],
+      "image": "./assets/recipes/salade-carottes-rapees-complete.svg"
     },
     {
       "id": "petit-sale",
@@ -240,7 +244,8 @@
           "aisle": "Fruits & Légumes",
           "detail": "1 oignon"
         }
-      ]
+      ],
+      "image": "./assets/recipes/petit-sale.svg"
     },
     {
       "id": "tomates-courgettes-farcies",
@@ -284,7 +289,8 @@
           "aisle": "Épicerie Salée",
           "detail": "200 g de blé (type Ebly)"
         }
-      ]
+      ],
+      "image": "./assets/recipes/tomates-courgettes-farcies.svg"
     },
     {
       "id": "curry-poulet-express",
@@ -328,7 +334,8 @@
           "aisle": "Épicerie Salée",
           "detail": "300 g de riz basmati"
         }
-      ]
+      ],
+      "image": "./assets/recipes/curry-poulet-express.svg"
     },
     {
       "id": "riz-cantonais-maison",
@@ -372,7 +379,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "3 à 4 œufs battus"
         }
-      ]
+      ],
+      "image": "./assets/recipes/riz-cantonais-maison.svg"
     },
     {
       "id": "spaghetti-bolognaise",
@@ -424,7 +432,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "Parmesan pour servir (~50 g)"
         }
-      ]
+      ],
+      "image": "./assets/recipes/spaghetti-bolognaise.svg"
     },
     {
       "id": "tortilla-espagnole",
@@ -468,7 +477,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "100 g de gruyère râpé"
         }
-      ]
+      ],
+      "image": "./assets/recipes/tortilla-espagnole.svg"
     },
     {
       "id": "salade-chevre-chaud",
@@ -520,7 +530,8 @@
           "aisle": "Épicerie Salée",
           "detail": "Vinaigrette (et filet de miel)"
         }
-      ]
+      ],
+      "image": "./assets/recipes/salade-chevre-chaud.svg"
     },
     {
       "id": "poelee-haricots-verts-lardons-boeuf",
@@ -556,7 +567,8 @@
           "aisle": "Charcuterie & Traiteur",
           "detail": "150 g de lardons"
         }
-      ]
+      ],
+      "image": "./assets/recipes/poelee-haricots-verts-lardons-boeuf.svg"
     },
     {
       "id": "hachis-parmentier",
@@ -600,7 +612,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "100 g de gruyère râpé"
         }
-      ]
+      ],
+      "image": "./assets/recipes/hachis-parmentier.svg"
     },
     {
       "id": "gratin-chou-fleur",
@@ -639,7 +652,8 @@
       ],
       "tags": [
         "Végétarien"
-      ]
+      ],
+      "image": "./assets/recipes/gratin-chou-fleur.svg"
     },
     {
       "id": "omelette-pdt-lardons",
@@ -683,7 +697,8 @@
           "aisle": "Fruits & Légumes",
           "detail": "Ciboulette ou persil"
         }
-      ]
+      ],
+      "image": "./assets/recipes/omelette-pdt-lardons.svg"
     },
     {
       "id": "gaufres-salees",
@@ -743,7 +758,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "150 g de gruyère râpé"
         }
-      ]
+      ],
+      "image": "./assets/recipes/gaufres-salees.svg"
     },
     {
       "id": "tarte-fine-courgettes-chevre",
@@ -790,7 +806,8 @@
       ],
       "tags": [
         "Végétarien"
-      ]
+      ],
+      "image": "./assets/recipes/tarte-fine-courgettes-chevre.svg"
     },
     {
       "id": "lasagnes-maison",
@@ -842,7 +859,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "80 g de parmesan"
         }
-      ]
+      ],
+      "image": "./assets/recipes/lasagnes-maison.svg"
     },
     {
       "id": "cordon-bleu-semoule",
@@ -878,7 +896,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "20 g de beurre pour la semoule"
         }
-      ]
+      ],
+      "image": "./assets/recipes/cordon-bleu-semoule.svg"
     },
     {
       "id": "crepes-salees",
@@ -930,7 +949,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "1 bûche de chèvre (200 g)"
         }
-      ]
+      ],
+      "image": "./assets/recipes/crepes-salees.svg"
     },
     {
       "id": "gratin-de-pates",
@@ -974,7 +994,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "150 g de gruyère râpé"
         }
-      ]
+      ],
+      "image": "./assets/recipes/gratin-de-pates.svg"
     },
     {
       "id": "pizza-maison",
@@ -1026,7 +1047,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "1 bûche de chèvre (200 g)"
         }
-      ]
+      ],
+      "image": "./assets/recipes/pizza-maison.svg"
     },
     {
       "id": "quesadillas-jambon-fromage",
@@ -1062,7 +1084,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "200 g de cheddar ou emmental râpé"
         }
-      ]
+      ],
+      "image": "./assets/recipes/quesadillas-jambon-fromage.svg"
     },
     {
       "id": "pates-carbonara-simples",
@@ -1106,7 +1129,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "80 g de parmesan râpé"
         }
-      ]
+      ],
+      "image": "./assets/recipes/pates-carbonara-simples.svg"
     },
     {
       "id": "croque-monsieur",
@@ -1150,7 +1174,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "100 g de fromage râpé (ou béchamel rapide)"
         }
-      ]
+      ],
+      "image": "./assets/recipes/croque-monsieur.svg"
     },
     {
       "id": "quiche-lorraine-express",
@@ -1202,7 +1227,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "100 g de gruyère râpé"
         }
-      ]
+      ],
+      "image": "./assets/recipes/quiche-lorraine-express.svg"
     },
     {
       "id": "tartiflette",
@@ -1254,7 +1280,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "10 cl de crème fraîche"
         }
-      ]
+      ],
+      "image": "./assets/recipes/tartiflette.svg"
     },
     {
       "id": "gratin-dauphinois-express",
@@ -1309,7 +1336,8 @@
       ],
       "tags": [
         "Végétarien"
-      ]
+      ],
+      "image": "./assets/recipes/gratin-dauphinois-express.svg"
     },
     {
       "id": "raclette",
@@ -1353,7 +1381,8 @@
           "aisle": "Épicerie Salée",
           "detail": "1 bocal de cornichons"
         }
-      ]
+      ],
+      "image": "./assets/recipes/raclette.svg"
     },
     {
       "id": "escalopes-dinde-panees-riz-tomate",
@@ -1413,7 +1442,8 @@
           "aisle": "Fruits & Légumes",
           "detail": "1 oignon"
         }
-      ]
+      ],
+      "image": "./assets/recipes/escalopes-dinde-panees-riz-tomate.svg"
     },
     {
       "id": "fajitas-poulet-haricots-rouges",
@@ -1473,7 +1503,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "100 g de fromage râpé"
         }
-      ]
+      ],
+      "image": "./assets/recipes/fajitas-poulet-haricots-rouges.svg"
     },
     {
       "id": "gratin-pates-poulet-brocolis",
@@ -1525,7 +1556,8 @@
           "aisle": "Crèmerie & Fromages",
           "detail": "120 g de gruyère râpé"
         }
-      ]
+      ],
+      "image": "./assets/recipes/gratin-pates-poulet-brocolis.svg"
     },
     {
       "id": "cookeo-saute-porc-caramel",
@@ -1572,7 +1604,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-saute-porc-caramel.svg"
     },
     {
       "id": "cookeo-poulet-basquaise-sans-poivron",
@@ -1627,7 +1660,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-poulet-basquaise-sans-poivron.svg"
     },
     {
       "id": "cookeo-blanquette-dinde-express",
@@ -1690,7 +1724,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-blanquette-dinde-express.svg"
     },
     {
       "id": "cookeo-risotto-petits-pois-jambon",
@@ -1753,7 +1788,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-risotto-petits-pois-jambon.svg"
     },
     {
       "id": "cookeo-one-pot-pasta-poulet-creme",
@@ -1809,7 +1845,8 @@
       "tags": [
         "Cookeo",
         "One-pot"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-one-pot-pasta-poulet-creme.svg"
     },
     {
       "id": "cookeo-boeuf-bourguignon-carottes",
@@ -1864,7 +1901,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-boeuf-bourguignon-carottes.svg"
     },
     {
       "id": "cookeo-rougail-saucisses",
@@ -1919,7 +1957,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-rougail-saucisses.svg"
     },
     {
       "id": "cookeo-poulet-moutarde-grenailles",
@@ -1974,7 +2013,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-poulet-moutarde-grenailles.svg"
     },
     {
       "id": "cookeo-chili-sin-carne",
@@ -2030,7 +2070,8 @@
       "tags": [
         "Cookeo",
         "Végétarien"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-chili-sin-carne.svg"
     },
     {
       "id": "cookeo-curry-pois-chiches-epinards",
@@ -2086,7 +2127,8 @@
       "tags": [
         "Cookeo",
         "Végétarien"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-curry-pois-chiches-epinards.svg"
     },
     {
       "id": "cookeo-one-pot-bolognaise-lentilles-corail",
@@ -2151,7 +2193,8 @@
         "Cookeo",
         "Végétarien",
         "One-pot"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-one-pot-bolognaise-lentilles-corail.svg"
     },
     {
       "id": "cookeo-saute-dinde-curry-legumes",
@@ -2206,7 +2249,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-saute-dinde-curry-legumes.svg"
     },
     {
       "id": "cookeo-one-pot-boulettes-boeuf-penne",
@@ -2270,7 +2314,8 @@
       "tags": [
         "Cookeo",
         "One-pot"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-one-pot-boulettes-boeuf-penne.svg"
     },
     {
       "id": "cookeo-colombo-poulet-express",
@@ -2333,7 +2378,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-colombo-poulet-express.svg"
     },
     {
       "id": "cookeo-gnocchis-jambon-petits-pois",
@@ -2388,7 +2434,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-gnocchis-jambon-petits-pois.svg"
     },
     {
       "id": "cookeo-ebly-risotto-poulet-parmesan",
@@ -2451,7 +2498,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-ebly-risotto-poulet-parmesan.svg"
     },
     {
       "id": "cookeo-tajine-poulet-olives-carottes",
@@ -2514,7 +2562,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-tajine-poulet-olives-carottes.svg"
     },
     {
       "id": "cookeo-saucisses-toulouse-lentilles",
@@ -2569,7 +2618,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-saucisses-toulouse-lentilles.svg"
     },
     {
       "id": "cookeo-paella-poulet-chorizo",
@@ -2632,7 +2682,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-paella-poulet-chorizo.svg"
     },
     {
       "id": "cookeo-poulet-creme-citron-tagliatelles",
@@ -2688,7 +2739,8 @@
       "tags": [
         "Cookeo",
         "One-pot"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-poulet-creme-citron-tagliatelles.svg"
     },
     {
       "id": "cookeo-dahl-lentilles-corail-epinards",
@@ -2752,7 +2804,8 @@
       "tags": [
         "Cookeo",
         "Végétarien"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-dahl-lentilles-corail-epinards.svg"
     },
     {
       "id": "cookeo-boeuf-carottes-pommes-de-terre",
@@ -2807,7 +2860,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-boeuf-carottes-pommes-de-terre.svg"
     },
     {
       "id": "cookeo-one-pot-chorizo-tomates-mozzarella",
@@ -2863,7 +2917,8 @@
       "tags": [
         "Cookeo",
         "One-pot"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-one-pot-chorizo-tomates-mozzarella.svg"
     },
     {
       "id": "cookeo-saute-veau-tomate-olives",
@@ -2918,7 +2973,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-saute-veau-tomate-olives.svg"
     },
     {
       "id": "cookeo-poulet-miel-soja-riz",
@@ -2981,7 +3037,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-poulet-miel-soja-riz.svg"
     },
     {
       "id": "cookeo-quinoa-poulet-petits-pois-mais",
@@ -3044,7 +3101,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-quinoa-poulet-petits-pois-mais.svg"
     },
     {
       "id": "cookeo-pommes-de-terre-lardons-haricots-verts",
@@ -3099,7 +3157,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-pommes-de-terre-lardons-haricots-verts.svg"
     },
     {
       "id": "cookeo-poulet-tikka-masala",
@@ -3154,7 +3213,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-poulet-tikka-masala.svg"
     },
     {
       "id": "cookeo-dinde-paprika-coquillettes",
@@ -3210,7 +3270,8 @@
       "tags": [
         "Cookeo",
         "One-pot"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-dinde-paprika-coquillettes.svg"
     },
     {
       "id": "cookeo-jardiniere-legumes-saucisses",
@@ -3273,7 +3334,8 @@
       ],
       "tags": [
         "Cookeo"
-      ]
+      ],
+      "image": "./assets/recipes/cookeo-jardiniere-legumes-saucisses.svg"
     }
   ]
 }

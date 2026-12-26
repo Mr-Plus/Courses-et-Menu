@@ -1,139 +1,264 @@
 /**
  * Composant Catalogue :
- * - Barre sticky de recherche + filtres compacts (Toutes, A, B, C, D)
- * - Grille des plats groupés par note nutritionnelle (sans liste d'ingrédients dans les cartes)
+ * - Rendu des 4 onglets catégories (A, B, C, D)
+ * - Rendu de l'onglet Recherche (champ texte + filtres rapides chips)
+ * - Rendu de la sélection actuelle dans l'onglet Choix & Quotas
+ * - Cartes recette horizontales : visuel à gauche + contenu à droite
  */
 
 import { CATEGORIES_META, getEffectiveQuotas } from "../constants.js";
 
+const INFINITY_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="icon-xs" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>`;
+
+const CHECK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+// Icône multicuiseur (Cookeo)
+const COOKEO_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M5 11h14a2 2 0 0 1 2 2v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-3a2 2 0 0 1 2-2Z"/>
+  <path d="M6 11a6 6 0 0 1 12 0"/>
+  <path d="M10 5h4"/>
+  <line x1="12" y1="3" x2="12" y2="5"/>
+  <circle cx="12" cy="16" r="1.6" fill="currentColor" stroke="none"/>
+  <line x1="1.5" y1="13" x2="3" y2="13"/>
+  <line x1="21" y1="13" x2="22.5" y2="13"/>
+</svg>`;
+
+// Icône feuille (Végétarien)
+const LEAF_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+</svg>`;
+
+// Icône marmite / casserole unique (One-pot)
+const ONEPOT_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 11h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6Z"/>
+  <path d="M2 12h2"/>
+  <path d="M20 12h2"/>
+  <path d="M7 7c0-1.5 1-2 1-3"/>
+  <path d="M12 7c0-1.5 1-2 1-3"/>
+  <path d="M17 7c0-1.5 1-2 1-3"/>
+  <line x1="3" y1="11" x2="21" y2="11"/>
+</svg>`;
+
+function renderDishCardHtml(dish, { isSelected, isLocked, showCategoryBadge = false }) {
+  const tags = Array.isArray(dish.tags) ? dish.tags : [];
+  const tagsHtml = tags.length
+    ? `<div class="dish-card-tags">${tags
+        .map((tag) => {
+          const lowerTag = tag.toLowerCase();
+          if (lowerTag === "cookeo") {
+            return `<span class="dish-tag-icon dish-appliance-tag" role="img" aria-label="Cookeo" title="Cookeo">${COOKEO_SVG}</span>`;
+          }
+          if (lowerTag === "végétarien" || lowerTag === "vegetarien") {
+            return `<span class="dish-tag-icon dish-tag-veg" role="img" aria-label="Végétarien" title="Végétarien">${LEAF_SVG}</span>`;
+          }
+          if (lowerTag === "one-pot") {
+            return `<span class="dish-tag-icon dish-tag-onepot" role="img" aria-label="One-pot" title="One-pot">${ONEPOT_SVG}</span>`;
+          }
+          return `<span class="dish-tag dish-appliance-tag">${tag}</span>`;
+        })
+        .join("")}</div>`
+    : "";
+
+  const noteItems = String(dish.fatSugarNote || "")
+    .split("•")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  const macroItems = [`Protéines : ${dish.proteinLevel}`, ...noteItems];
+  const macrosListHtml = `
+    <ul class="dish-macros-list">
+      ${macroItems.map((item) => `<li>${item}</li>`).join("")}
+    </ul>
+  `;
+
+  const scoreColorClass =
+    dish.score >= 80
+      ? "grade-a"
+      : dish.score >= 65
+      ? "grade-b"
+      : dish.score >= 50
+      ? "grade-c"
+      : "grade-d";
+
+  const catClass = dish.category.toLowerCase();
+  const imageSrc = dish.image || `./assets/recipes/${dish.id}.svg`;
+  const catBadgeHtml = showCategoryBadge
+    ? `<span class="cat-badge-xs grade-${catClass}" title="Catégorie ${dish.category}">${dish.category}</span>`
+    : "";
+
+  return `
+    <button
+      type="button"
+      class="dish-card dish-card-horizontal ${isSelected ? "is-selected" : ""} ${isLocked ? "is-quota-locked" : ""}"
+      data-dish-id="${dish.id}"
+      aria-pressed="${isSelected}"
+    >
+      <div class="dish-thumb dish-thumb-${catClass}" aria-hidden="true">
+        <img
+          src="${imageSrc}"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          width="88"
+          height="88"
+          class="dish-thumb-img"
+        >
+        <span class="dish-thumb-fallback-letter">${dish.category}</span>
+        ${isSelected ? `<span class="dish-selected-check">${CHECK_SVG}</span>` : ""}
+      </div>
+
+      <div class="dish-card-content">
+        <span class="dish-title">${dish.name}</span>
+        ${macrosListHtml}
+      </div>
+
+      <div class="dish-card-aside">
+        <div class="dish-card-scores">
+          ${catBadgeHtml}
+          <span class="dish-score-pill ${scoreColorClass}" aria-label="Note ${dish.score} sur 100">${dish.score}</span>
+        </div>
+        ${tagsHtml}
+      </div>
+    </button>
+  `;
+}
+
+function renderCategoryTabPanel(catCode, dom, state, quotas, counts) {
+  const container = dom.categoryPanels?.[catCode];
+  if (!container) return;
+
+  const meta = CATEGORIES_META[catCode];
+  const dishesInCat = state.dishes.filter((d) => d.category === catCode);
+  const q = quotas[catCode];
+  const current = counts[catCode];
+  const isUnlimited = !Number.isFinite(q.max);
+  const isCategoryFull = !isUnlimited && current >= q.max;
+
+  const quotaPillHtml = isUnlimited ? `${current} / ${INFINITY_SVG}` : `${current} / ${q.max}`;
+  const quotaAriaLabel = isUnlimited
+    ? `${current} sélectionné${current > 1 ? "s" : ""}, illimité`
+    : `${current} sur ${q.max} max conseillé`;
+
+  const cardsHtml = dishesInCat
+    .map((dish) => {
+      const isSelected = state.selectedDishIds.has(dish.id);
+      const isLocked = state.strictQuotas && !isSelected && isCategoryFull;
+      return renderDishCardHtml(dish, { isSelected, isLocked, showCategoryBadge: false });
+    })
+    .join("");
+
+  container.innerHTML = `
+    <section class="category-section category-section-${catCode.toLowerCase()}" aria-labelledby="cat-heading-${catCode}">
+      <div class="category-section-inner container">
+        <div class="category-banner">
+          <div class="category-banner-left">
+            <div class="nutri-grade-circle ${meta.badgeClass}" aria-hidden="true">${catCode}</div>
+            <div>
+              <h2 id="cat-heading-${catCode}">${meta.title}</h2>
+              <p>${meta.subtitle}</p>
+            </div>
+          </div>
+          <span class="category-quota-pill ${meta.quotaTagClass}" aria-label="${quotaAriaLabel}">${quotaPillHtml}</span>
+        </div>
+
+        <div class="dishes-grid">
+          ${cardsHtml || `<div class="empty-state-box">Aucun plat dans cette catégorie.</div>`}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderSearchPanel(dom, state, quotas, counts) {
+  if (!dom.searchResultsContainer) return;
+
+  const query = state.searchQuery.trim().toLowerCase();
+  const isTagFilter = state.activeFilter.startsWith("TAG:");
+  const activeTag = isTagFilter ? state.activeFilter.slice(4) : null;
+
+  const filtered = state.dishes.filter((dish) => {
+    if (!isTagFilter && state.activeFilter !== "ALL" && dish.category !== state.activeFilter) {
+      return false;
+    }
+    if (activeTag && (!Array.isArray(dish.tags) || !dish.tags.includes(activeTag))) {
+      return false;
+    }
+    if (!query) return true;
+    return (
+      dish.name.toLowerCase().includes(query) ||
+      dish.rawDescription.toLowerCase().includes(query) ||
+      (dish.nutritionHighlight && dish.nutritionHighlight.toLowerCase().includes(query)) ||
+      (Array.isArray(dish.tags) && dish.tags.some((t) => t.toLowerCase().includes(query)))
+    );
+  });
+
+  if (dom.searchResultsCount) {
+    dom.searchResultsCount.textContent = `${filtered.length} plat${filtered.length > 1 ? "s" : ""}`;
+  }
+
+  if (filtered.length === 0) {
+    dom.searchResultsContainer.innerHTML = `
+      <div class="empty-state-box search-empty-span">
+        Aucun plat ne correspond à votre recherche${query ? ` « ${state.searchQuery} »` : ""}.
+      </div>
+    `;
+    return;
+  }
+
+  dom.searchResultsContainer.innerHTML = filtered
+    .map((dish) => {
+      const isSelected = state.selectedDishIds.has(dish.id);
+      const q = quotas[dish.category];
+      const isCategoryFull = Number.isFinite(q.max) && counts[dish.category] >= q.max;
+      const isLocked = state.strictQuotas && !isSelected && isCategoryFull;
+      return renderDishCardHtml(dish, { isSelected, isLocked, showCategoryBadge: false });
+    })
+    .join("");
+}
+
+function renderSettingsSelectedList(dom, state) {
+  if (!dom.settingsSelectedList) return;
+
+  const selectedDishes = state.dishes.filter((d) => state.selectedDishIds.has(d.id));
+  const categoryOrder = { A: 0, B: 1, C: 2, D: 3 };
+  selectedDishes.sort(
+    (a, b) => (categoryOrder[a.category] ?? 9) - (categoryOrder[b.category] ?? 9) || b.score - a.score
+  );
+
+  if (dom.settingsSelectedCount) {
+    dom.settingsSelectedCount.textContent = `${selectedDishes.length} / ${state.targetMeals}`;
+  }
+
+  if (selectedDishes.length === 0) {
+    dom.settingsSelectedList.innerHTML = `
+      <div class="empty-state-box search-empty-span">
+        Aucun plat sélectionné pour le moment. Choisissez vos repas dans les onglets A, B, C ou D, ou lancez une suggestion équilibrée.
+      </div>
+    `;
+    return;
+  }
+
+  dom.settingsSelectedList.innerHTML = selectedDishes
+    .map((dish) =>
+      renderDishCardHtml(dish, { isSelected: true, isLocked: false, showCategoryBadge: false })
+    )
+    .join("");
+}
+
 export function renderCatalog(dom, state, getSelectedCountsByCategory) {
   const quotas = getEffectiveQuotas(state);
   const counts = getSelectedCountsByCategory();
-  const query = state.searchQuery.trim().toLowerCase();
 
-  if (dom.totalDishesCount) dom.totalDishesCount.textContent = String(state.dishes.length);
-
-  const categoriesOrder = ["A", "B", "C", "D"];
-  const isTagFilter = state.activeFilter.startsWith("TAG:");
-  const activeTag = isTagFilter ? state.activeFilter.slice(4) : null;
-  let html = "";
-
-  for (const catCode of categoriesOrder) {
-    if (!isTagFilter && state.activeFilter !== "ALL" && state.activeFilter !== catCode) continue;
-
-    const dishesInCat = state.dishes.filter((dish) => {
-      if (dish.category !== catCode) return false;
-      if (activeTag && (!Array.isArray(dish.tags) || !dish.tags.includes(activeTag))) return false;
-      if (!query) return true;
-      return (
-        dish.name.toLowerCase().includes(query) ||
-        dish.rawDescription.toLowerCase().includes(query) ||
-        (dish.nutritionHighlight && dish.nutritionHighlight.toLowerCase().includes(query)) ||
-        (Array.isArray(dish.tags) && dish.tags.some((t) => t.toLowerCase().includes(query)))
-      );
-    });
-
-    if (dishesInCat.length === 0) continue;
-
-    const meta = CATEGORIES_META[catCode];
-    const q = quotas[catCode];
-    const current = counts[catCode];
-    const isUnlimited = !Number.isFinite(q.max);
-    const isCategoryFull = !isUnlimited && current >= q.max;
-
-    const infinitySvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="icon-xs" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>`;
-    const quotaPillHtml = isUnlimited
-      ? `${current} / ${infinitySvg}`
-      : `${current} / ${q.max}`;
-    const quotaAriaLabel = isUnlimited
-      ? `${current} sélectionné${current > 1 ? "s" : ""}, illimité`
-      : `${current} sur ${q.max} max conseillé`;
-
-    html += `
-      <section class="category-section category-section-${catCode.toLowerCase()}" aria-labelledby="cat-heading-${catCode}">
-        <div class="category-section-inner container">
-          <div class="category-banner">
-            <div class="category-banner-left">
-              <div class="nutri-grade-circle ${meta.badgeClass}" aria-hidden="true">${catCode}</div>
-              <div>
-                <h2 id="cat-heading-${catCode}">${meta.title}</h2>
-                <p>${meta.subtitle}</p>
-              </div>
-            </div>
-            <span class="category-quota-pill ${meta.quotaTagClass}" aria-label="${quotaAriaLabel}">${quotaPillHtml}</span>
-          </div>
-
-          <div class="dishes-grid">
-            ${dishesInCat
-              .map((dish) => {
-                const isSelected = state.selectedDishIds.has(dish.id);
-                const isLocked = state.strictQuotas && !isSelected && isCategoryFull;
-                const tags = Array.isArray(dish.tags) ? dish.tags : [];
-                const tagsHtml = tags.length
-                  ? `<div class="dish-card-tags">${tags
-                      .map((tag) => {
-                        const lowerTag = tag.toLowerCase();
-                        const tagClass =
-                          lowerTag === "végétarien"
-                            ? "dish-tag-veg"
-                            : lowerTag === "one-pot"
-                            ? "dish-tag-onepot"
-                            : "dish-appliance-tag";
-                        return `<span class="dish-tag ${tagClass}">${tag}</span>`;
-                      })
-                      .join("")}</div>`
-                  : "";
-
-                const scoreColorClass =
-                  dish.score >= 80
-                    ? "grade-a"
-                    : dish.score >= 65
-                    ? "grade-b"
-                    : dish.score >= 50
-                    ? "grade-c"
-                    : "grade-d";
-
-                return `
-                  <button
-                    type="button"
-                    class="dish-card ${isSelected ? "is-selected" : ""} ${isLocked ? "is-quota-locked" : ""}"
-                    data-dish-id="${dish.id}"
-                    aria-pressed="${isSelected}"
-                  >
-                    <div class="dish-card-body">
-                      <div class="dish-card-main">
-                        <span class="dish-title">${dish.name}</span>
-                        <div class="dish-macros">
-                          <span class="macro-chip">Protéines : ${dish.proteinLevel}</span>
-                          <span class="macro-chip">${dish.fatSugarNote}</span>
-                        </div>
-                      </div>
-                      <div class="dish-card-badges">
-                        <span class="dish-score-pill ${scoreColorClass}" aria-label="Note ${dish.score} sur 100">${dish.score}</span>
-                        ${tagsHtml}
-                      </div>
-                    </div>
-                  </button>
-                `;
-              })
-              .join("")}
-          </div>
-        </div>
-      </section>
-    `;
+  if (dom.totalDishesCount) {
+    dom.totalDishesCount.textContent = String(state.dishes.length);
   }
 
-  if (!html) {
-    html = `
-      <div class="container">
-        <div class="empty-state-box">
-          Aucun plat ne correspond à votre recherche « ${state.searchQuery} ».
-        </div>
-      </div>
-    `;
-  }
+  ["A", "B", "C", "D"].forEach((catCode) => {
+    renderCategoryTabPanel(catCode, dom, state, quotas, counts);
+  });
 
-  dom.dishesCategoriesContainer.innerHTML = html;
+  renderSearchPanel(dom, state, quotas, counts);
+  renderSettingsSelectedList(dom, state);
 }
 
 export function initCatalogEvents(
@@ -141,88 +266,32 @@ export function initCatalogEvents(
   state,
   { getSelectedCountsByCategory, onDishToggled, onFilterChange }
 ) {
-  dom.dishSearchInput.addEventListener("input", (e) => {
-    state.searchQuery = e.target.value;
-    onFilterChange();
-  });
-
-  if (dom.categoryFilterTrigger && dom.categoryFilterMenu) {
-    const closeMenu = () => {
-      dom.categoryFilterMenu.hidden = true;
-      dom.categoryFilterTrigger.setAttribute("aria-expanded", "false");
-    };
-
-    const updateTriggerUi = (filterVal) => {
-      dom.categoryFilterTrigger.classList.remove(
-        "is-filtered-a",
-        "is-filtered-b",
-        "is-filtered-c",
-        "is-filtered-d",
-        "is-filtered-tag-cookeo",
-        "is-filtered-tag-veg",
-        "is-filtered-tag-onepot"
-      );
-      if (filterVal === "ALL") {
-        dom.categoryTriggerIndicator.innerHTML = `
-          <span class="mini-dots-grid">
-            <span class="dot-a"></span><span class="dot-b"></span>
-            <span class="dot-c"></span><span class="dot-d"></span>
-          </span>`;
-        dom.categoryTriggerLabel.textContent = "Catégories";
-      } else if (filterVal.startsWith("TAG:")) {
-        const tagName = filterVal.slice(4);
-        const lowerTag = tagName.toLowerCase();
-        const dotKey =
-          lowerTag === "végétarien" ? "veg" : lowerTag === "one-pot" ? "onepot" : "cookeo";
-        dom.categoryFilterTrigger.classList.add(`is-filtered-tag-${dotKey}`);
-        dom.categoryTriggerIndicator.innerHTML = `<span class="tag-dot tag-dot-${dotKey}"></span>`;
-        dom.categoryTriggerLabel.textContent = tagName;
-      } else {
-        const lower = filterVal.toLowerCase();
-        dom.categoryFilterTrigger.classList.add(`is-filtered-${lower}`);
-        dom.categoryTriggerIndicator.innerHTML = `<span class="cat-badge-xs grade-${lower}">${filterVal}</span>`;
-        dom.categoryTriggerLabel.textContent = `Cat. ${filterVal}`;
-      }
-
-      dom.categoryFilterOptions.forEach((opt) => {
-        const isSelected = opt.dataset.filter === filterVal;
-        opt.classList.toggle("is-selected", isSelected);
-        opt.setAttribute("aria-selected", String(isSelected));
-      });
-    };
-
-    dom.categoryFilterTrigger.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = !dom.categoryFilterMenu.hidden;
-      dom.categoryFilterMenu.hidden = isOpen;
-      dom.categoryFilterTrigger.setAttribute("aria-expanded", String(!isOpen));
-    });
-
-    dom.categoryFilterOptions.forEach((opt) => {
-      opt.addEventListener("click", () => {
-        const val = opt.dataset.filter;
-        state.activeFilter = val;
-        updateTriggerUi(val);
-        closeMenu();
-        onFilterChange();
-      });
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!dom.categoryFilterMenu.hidden && !dom.categoryFilterDropdown.contains(e.target)) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !dom.categoryFilterMenu.hidden) {
-        closeMenu();
-        dom.categoryFilterTrigger.focus();
-      }
+  if (dom.dishSearchInput) {
+    dom.dishSearchInput.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      onFilterChange();
     });
   }
 
-  dom.dishesCategoriesContainer.addEventListener("click", (e) => {
+  if (dom.searchFilterChips) {
+    dom.searchFilterChips.addEventListener("click", (e) => {
+      const chip = e.target.closest(".search-chip");
+      if (!chip) return;
+      const filterVal = chip.dataset.filter;
+      state.activeFilter = filterVal;
+
+      dom.searchFilterChips.querySelectorAll(".search-chip").forEach((el) => {
+        const active = el.dataset.filter === filterVal;
+        el.classList.toggle("is-selected", active);
+        el.setAttribute("aria-pressed", String(active));
+      });
+
+      onFilterChange();
+    });
+  }
+
+  // Délégation globale sur tous les panneaux contenant des cartes recette
+  const handleCardClick = (e) => {
     const card = e.target.closest(".dish-card");
     if (!card) return;
 
@@ -245,7 +314,7 @@ export function initCatalogEvents(
       if (counts[dish.category] >= maxAllowed) {
         state.quotaAlertMessage =
           `Quota atteint pour la Catégorie ${dish.category} (${maxAllowed} max conseillé). ` +
-          `Choisissez un plat Cat. A ou B, ou décochez « Quotas ».`;
+          `Choisissez un plat Cat. A ou B, ou passez les quotas en mode perso dans l'onglet Choix.`;
         onFilterChange(true);
         return;
       }
@@ -254,5 +323,9 @@ export function initCatalogEvents(
     state.quotaAlertMessage = "";
     state.selectedDishIds.add(dishId);
     onDishToggled(state.selectedDishIds.size === state.targetMeals);
-  });
+  };
+
+  if (dom.tabPanelsHost) {
+    dom.tabPanelsHost.addEventListener("click", handleCardClick);
+  }
 }

@@ -49,7 +49,7 @@
         <div>
           <div class="brand-title-row">
             <h1 class="brand-title">Courses &amp; Menu</h1>
-            <span id="app-version" class="app-version-badge">v24</span>
+            <span id="app-version" class="app-version-badge">v25</span>
           </div>
           <p class="brand-subtitle"><span id="total-dishes-count">62</span> plats pour votre menu équilibré</p>
         </div>
@@ -68,159 +68,191 @@
   </header>
 
   <main class="main-content no-print">
-    <!-- Bandeau de planification pleine largeur -->
-    <section class="planner-bar-section" aria-label="Configuration du menu">
-      <div class="planner-bar-inner container">
-        <h2 class="section-bar-title">Mes choix</h2>
-        <div class="planner-meals-row">
-          <div class="custom-days-stepper" role="group" aria-label="Ajuster le nombre de plats">
-            <button type="button" id="btn-days-minus" class="stepper-btn" aria-label="Diminuer le nombre de plats">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-xs" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-            <span id="custom-days-value" class="stepper-value" aria-live="polite">4 plats</span>
-            <button type="button" id="btn-days-plus" class="stepper-btn" aria-label="Augmenter le nombre de plats">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-xs" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-          </div>
-
-          <div class="custom-days-stepper" role="group" aria-label="Nombre de personnes">
-            <button type="button" id="btn-people-minus" class="stepper-btn" aria-label="Diminuer le nombre de personnes">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-xs" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-            <span id="custom-people-value" class="stepper-value" aria-live="polite">2 pers.</span>
-            <button type="button" id="btn-people-plus" class="stepper-btn" aria-label="Augmenter le nombre de personnes">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-xs" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="planner-actions-row">
-          <button
-            type="button"
-            id="btn-quotas-details"
-            class="btn btn-outline btn-quotas-trigger"
-            aria-expanded="false"
-            aria-controls="quotas-details-panel"
-          >
-            <span id="quotas-trigger-label">Quotas : Oui</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="icon-xs quotas-chevron" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
+    <!-- Barre d'onglets principale sticky : A / B / C / D / Recherche / Choix & Quotas -->
+    <nav class="app-tabs-nav" aria-label="Navigation principale">
+      <div class="app-tabs-inner container">
+        <div id="main-tablist" class="app-tablist" role="tablist" aria-label="Sections de l'application">
+          <button type="button" id="tab-settings" class="app-tab app-tab-utility" role="tab" data-tab="settings" aria-selected="true" tabindex="0" aria-label="Choix du menu et quotas">
+            <span class="app-tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+              </svg>
+            </span>
+            <span class="app-tab-label">Choix</span>
           </button>
 
-          <button type="button" id="btn-auto-suggest" class="btn btn-secondary planner-suggest-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm" aria-hidden="true">
-              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
-            </svg>
-            <span>Suggestion équilibrée</span>
+          <button type="button" id="tab-A" class="app-tab app-tab-grade-a" role="tab" data-tab="A" aria-selected="false" tabindex="-1" aria-label="Catégorie A : Équilibre et Vitalité">
+            <span class="app-tab-badge grade-a" aria-hidden="true">A</span>
+            <span class="app-tab-label">Équil.</span>
           </button>
-        </div>
 
-        <div id="quotas-details-panel" class="quotas-details-panel" hidden>
-          <div class="quotas-details-header">
-            <span class="quotas-details-title">Règles d'équilibre pour <strong id="quotas-details-meals">4 plats</strong></span>
-            <label class="strict-toggle" for="strict-mode-checkbox">
-              <input type="checkbox" id="strict-mode-checkbox" checked>
-              <span>Respecter les quotas</span>
-            </label>
-          </div>
-          <div id="quotas-details-grid" class="quotas-details-grid">
-            <!-- Généré par planner-bar.js -->
-          </div>
-        </div>
+          <button type="button" id="tab-B" class="app-tab app-tab-grade-b" role="tab" data-tab="B" aria-selected="false" tabindex="-1" aria-label="Catégorie B : Bon Compromis">
+            <span class="app-tab-badge grade-b" aria-hidden="true">B</span>
+            <span class="app-tab-label">Malin</span>
+          </button>
 
-        <p id="quota-alert-banner" class="quota-alert-banner" role="status" aria-live="polite" hidden></p>
-      </div>
-    </section>
+          <button type="button" id="tab-C" class="app-tab app-tab-grade-c" role="tab" data-tab="C" aria-selected="false" tabindex="-1" aria-label="Catégorie C : Plaisir Modéré">
+            <span class="app-tab-badge grade-c" aria-hidden="true">C</span>
+            <span class="app-tab-label">Modéré</span>
+          </button>
 
-    <!-- Catalogue des plats classés par catégorie -->
-    <section class="catalog-section" aria-label="Catalogue des plats">
-      <div class="catalog-search-heading">
-        <div class="container">
-          <h2 class="section-bar-title">Recherche</h2>
-        </div>
-      </div>
-      <div class="catalog-toolbar">
-        <div class="catalog-toolbar-inner container">
-          <search class="catalog-filters">
-            <div class="search-input-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm search-icon" aria-hidden="true">
+          <button type="button" id="tab-D" class="app-tab app-tab-grade-d" role="tab" data-tab="D" aria-selected="false" tabindex="-1" aria-label="Catégorie D : Plaisir Gourmand">
+            <span class="app-tab-badge grade-d" aria-hidden="true">D</span>
+            <span class="app-tab-label">Plaisir</span>
+          </button>
+
+          <button type="button" id="tab-search" class="app-tab app-tab-utility" role="tab" data-tab="search" aria-selected="false" tabindex="-1" aria-label="Rechercher un plat ou un ingrédient">
+            <span class="app-tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm">
                 <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
               </svg>
-              <label for="dish-search" class="sr-only">Rechercher un plat ou un ingrédient</label>
-              <input type="search" id="dish-search" name="q" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Rechercher un plat ou un ingrédient">
-            </div>
-            <div class="category-dropdown" id="category-filter-dropdown">
-              <button
-                type="button"
-                id="category-filter-trigger"
-                class="category-dropdown-trigger"
-                aria-haspopup="listbox"
-                aria-expanded="false"
-                aria-controls="category-filter-menu"
-                aria-label="Filtrer par catégorie nutritionnelle"
-              >
-                <span class="category-trigger-indicator" id="category-trigger-indicator" aria-hidden="true">
-                  <span class="mini-dots-grid">
-                    <span class="dot-a"></span><span class="dot-b"></span>
-                    <span class="dot-c"></span><span class="dot-d"></span>
-                  </span>
-                </span>
-                <span class="category-trigger-label" id="category-trigger-label">Catégories</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="icon-xs category-dropdown-chevron" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9"/>
-                </svg>
-              </button>
-
-              <div id="category-filter-menu" class="category-dropdown-menu" role="listbox" aria-label="Catégories nutritionnelles" hidden>
-                <button type="button" class="category-dropdown-option is-selected" role="option" aria-selected="true" data-filter="ALL">
-                  <span class="mini-dots-grid" aria-hidden="true">
-                    <span class="dot-a"></span><span class="dot-b"></span>
-                    <span class="dot-c"></span><span class="dot-d"></span>
-                  </span>
-                  <span class="category-option-text">Toutes les catégories</span>
-                </button>
-                <button type="button" class="category-dropdown-option" role="option" aria-selected="false" data-filter="A">
-                  <span class="cat-badge-xs grade-a" aria-hidden="true">A</span>
-                  <span class="category-option-text">Équilibre &amp; Vitalité</span>
-                </button>
-                <button type="button" class="category-dropdown-option" role="option" aria-selected="false" data-filter="B">
-                  <span class="cat-badge-xs grade-b" aria-hidden="true">B</span>
-                  <span class="category-option-text">Plats Gourmands</span>
-                </button>
-                <button type="button" class="category-dropdown-option" role="option" aria-selected="false" data-filter="C">
-                  <span class="cat-badge-xs grade-c" aria-hidden="true">C</span>
-                  <span class="category-option-text">Plaisirs Riches</span>
-                </button>
-                <button type="button" class="category-dropdown-option" role="option" aria-selected="false" data-filter="D">
-                  <span class="cat-badge-xs grade-d" aria-hidden="true">D</span>
-                  <span class="category-option-text">Occasions</span>
-                </button>
-                <div class="category-dropdown-divider" role="separator"></div>
-                <div class="category-dropdown-group-label" aria-hidden="true">Tags</div>
-                <button type="button" class="category-dropdown-option" role="option" aria-selected="false" data-filter="TAG:Cookeo">
-                  <span class="tag-dot tag-dot-cookeo" aria-hidden="true"></span>
-                  <span class="category-option-text">Cookeo</span>
-                </button>
-                <button type="button" class="category-dropdown-option" role="option" aria-selected="false" data-filter="TAG:Végétarien">
-                  <span class="tag-dot tag-dot-veg" aria-hidden="true"></span>
-                  <span class="category-option-text">Végétarien</span>
-                </button>
-                <button type="button" class="category-dropdown-option" role="option" aria-selected="false" data-filter="TAG:One-pot">
-                  <span class="tag-dot tag-dot-onepot" aria-hidden="true"></span>
-                  <span class="category-option-text">One-pot</span>
-                </button>
-              </div>
-            </div>
-          </search>
+            </span>
+            <span class="app-tab-label">Rech.</span>
+          </button>
         </div>
       </div>
+    </nav>
 
-      <!-- Conteneur des catégories de plats -->
-      <div id="dishes-categories-container" class="categories-stack">
-        <!-- Généré par catalog.js -->
+    <!-- Bandeau d'alerte quota (visible quel que soit l'onglet actif) -->
+    <div id="global-quota-alert-wrap" class="container quota-alert-wrap" hidden>
+      <p id="quota-alert-banner" class="quota-alert-banner" role="status" aria-live="polite"></p>
+    </div>
+
+    <!-- Panneaux d'onglets -->
+    <div class="tab-panels-host">
+      <!-- Onglet A -->
+      <div role="tabpanel" id="panel-A" data-tab-panel="A" aria-labelledby="tab-A" hidden="until-found">
+        <div id="category-panel-A" class="tab-panel-body"></div>
       </div>
-    </section>
+
+      <!-- Onglet B -->
+      <div role="tabpanel" id="panel-B" data-tab-panel="B" aria-labelledby="tab-B" hidden="until-found">
+        <div id="category-panel-B" class="tab-panel-body"></div>
+      </div>
+
+      <!-- Onglet C -->
+      <div role="tabpanel" id="panel-C" data-tab-panel="C" aria-labelledby="tab-C" hidden="until-found">
+        <div id="category-panel-C" class="tab-panel-body"></div>
+      </div>
+
+      <!-- Onglet D -->
+      <div role="tabpanel" id="panel-D" data-tab-panel="D" aria-labelledby="tab-D" hidden="until-found">
+        <div id="category-panel-D" class="tab-panel-body"></div>
+      </div>
+
+      <!-- Onglet Recherche -->
+      <div role="tabpanel" id="panel-search" data-tab-panel="search" aria-labelledby="tab-search" hidden="until-found">
+        <section class="search-panel-section tab-panel-body" aria-label="Recherche de recettes">
+          <div class="container">
+            <div class="search-panel-header">
+              <h2 class="panel-heading">Rechercher un plat</h2>
+              <p class="panel-subheading">Par nom de recette, ingrédient, catégorie ou tag.</p>
+            </div>
+
+            <search class="search-panel-controls">
+              <div class="search-input-wrap search-input-lg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm search-icon" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <label for="dish-search" class="sr-only">Rechercher un plat ou un ingrédient</label>
+                <input type="search" id="dish-search" name="q" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Ex : poulet, lentilles, gratin, cookeo...">
+              </div>
+
+              <div class="search-filter-chips" id="search-filter-chips" role="group" aria-label="Filtrer les résultats">
+                <button type="button" class="search-chip is-selected" data-filter="ALL" aria-pressed="true">Toutes</button>
+                <button type="button" class="search-chip search-chip-a" data-filter="A" aria-pressed="false">A</button>
+                <button type="button" class="search-chip search-chip-b" data-filter="B" aria-pressed="false">B</button>
+                <button type="button" class="search-chip search-chip-c" data-filter="C" aria-pressed="false">C</button>
+                <button type="button" class="search-chip search-chip-d" data-filter="D" aria-pressed="false">D</button>
+                <button type="button" class="search-chip search-chip-tag" data-filter="TAG:Végétarien" aria-pressed="false">Végétarien</button>
+                <button type="button" class="search-chip search-chip-tag" data-filter="TAG:Cookeo" aria-pressed="false">Cookeo</button>
+                <button type="button" class="search-chip search-chip-tag" data-filter="TAG:One-pot" aria-pressed="false">One-pot</button>
+              </div>
+            </search>
+
+            <div class="search-results-meta">
+              <span id="search-results-count" class="count-tag">62 plats</span>
+            </div>
+
+            <div id="search-results-container" class="dishes-grid">
+              <!-- Généré par catalog.js -->
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Onglet Choix & Quotas (fusionnés, actif par défaut) -->
+      <div role="tabpanel" id="panel-settings" data-tab-panel="settings" aria-labelledby="tab-settings" tabindex="0">
+        <section class="settings-panel-section tab-panel-body" aria-label="Configuration du menu et quotas">
+          <div class="container settings-stack">
+            <!-- Carte 1 : Paramètres du menu -->
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <div>
+                  <h2 class="panel-heading">Mes choix</h2>
+                  <p class="panel-subheading">Ajustez le nombre de plats de votre semaine.</p>
+                </div>
+              </div>
+
+              <div class="planner-meals-row planner-meals-single">
+                <div class="stepper-field">
+                  <span class="stepper-field-label">Nombre de plats</span>
+                  <div class="custom-days-stepper" role="group" aria-label="Ajuster le nombre de plats">
+                    <button type="button" id="btn-days-minus" class="stepper-btn" aria-label="Diminuer le nombre de plats">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-xs" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                    <span id="custom-days-value" class="stepper-value" aria-live="polite">4 plats</span>
+                    <button type="button" id="btn-days-plus" class="stepper-btn" aria-label="Augmenter le nombre de plats">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-xs" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" id="btn-auto-suggest" class="btn btn-secondary btn-full planner-suggest-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sm" aria-hidden="true">
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+                </svg>
+                <span>Générer une suggestion équilibrée</span>
+              </button>
+            </div>
+
+            <!-- Carte 2 : Quotas d'équilibre -->
+            <div class="settings-card">
+              <div class="quotas-details-header">
+                <div>
+                  <h2 class="panel-heading">Quotas d'équilibre</h2>
+                  <p class="panel-subheading">Règles pour <strong id="quotas-details-meals">4 plats</strong></p>
+                </div>
+                <label class="strict-toggle" for="strict-mode-checkbox">
+                  <input type="checkbox" id="strict-mode-checkbox" checked>
+                  <span>Mode auto</span>
+                </label>
+              </div>
+
+              <div id="quotas-details-grid" class="quotas-details-grid">
+                <!-- Généré par planner-bar.js -->
+              </div>
+            </div>
+
+            <!-- Carte 3 : Ma sélection actuelle -->
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <div>
+                  <h2 class="panel-heading">Ma sélection</h2>
+                  <p class="panel-subheading">Touchez un plat pour le retirer de votre menu.</p>
+                </div>
+                <span id="settings-selected-count" class="count-tag">0 / 4</span>
+              </div>
+              <div id="settings-selected-list" class="dishes-grid">
+                <!-- Généré par catalog.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
   </main>
 
   <!-- Barre d'action fixe 100% pleine largeur en bas d'écran -->
@@ -250,10 +282,9 @@
     </div>
   </div>
 
-  <!-- Popup principale : Menu retenu + Liste des ingrédients + Boutons Impression/Export IA (conforme au guide `dialog`) -->
+  <!-- Popup principale : Menu retenu + Liste des ingrédients + Boutons Impression/Export IA -->
   <dialog id="shopping-list-dialog" closedby="any" aria-labelledby="shopping-dialog-title">
     <div class="dialog-content shopping-dialog-content">
-      <!-- En-tête de la popup (masqué à l'impression au profit de print-header) -->
       <div class="dialog-header no-print">
         <div class="dialog-header-top">
           <div class="dialog-header-main">
@@ -272,13 +303,11 @@
         </div>
       </div>
 
-      <!-- En-tête visible uniquement à l'impression PDF -->
       <div class="print-only print-header">
         <h2 id="print-document-title">Liste de Courses de la Semaine</h2>
         <p id="print-date-summary"></p>
       </div>
 
-      <!-- Barre d'actions : Impression -->
       <div class="dialog-actions-bar no-print">
         <h3 class="dialog-actions-label">Impression</h3>
         <div class="dialog-print-buttons">
@@ -302,9 +331,7 @@
         </div>
       </div>
 
-      <!-- Corps de la popup : Plats retenus (par catégorie, sans ingrédients) + Ingrédients par rayon -->
       <div class="popup-shopping-grid">
-        <!-- Liste des plats retenus -->
         <div class="shopping-column" id="printable-menu-section">
           <div class="section-mini-header">
             <div>
@@ -317,22 +344,17 @@
             <span id="selected-meals-count" class="count-tag">0 plat</span>
           </div>
           <div class="selected-meals-box">
-            <div id="selected-meals-list" class="selected-meals-list">
-              <!-- Généré par app.js -->
-            </div>
+            <div id="selected-meals-list" class="selected-meals-list"></div>
           </div>
         </div>
 
-        <!-- Liste des ingrédients agrégés avec info-bulle sur PC -->
         <div class="shopping-column" id="printable-shopping-section">
           <div class="section-mini-header">
             <h3>Ingrédients à ajouter au panier</h3>
             <span id="ingredients-total-count" class="count-tag">0 article</span>
           </div>
           <div class="ingredients-box">
-            <div id="ingredients-list-container" class="ingredients-groups">
-              <!-- Généré par app.js -->
-            </div>
+            <div id="ingredients-list-container" class="ingredients-groups"></div>
           </div>
         </div>
       </div>
@@ -349,7 +371,6 @@
         </p>
       </div>
 
-      <!-- Conteneur des popovers "hint" placé à l'intérieur du <dialog> pour ne pas être rendu inerte par showModal() -->
       <div id="tooltips-portal" class="no-print"></div>
     </div>
   </dialog>
@@ -400,7 +421,6 @@
     </div>
   </dialog>
 
-  <!-- Balise machine-readable directement lisible par les agents IA de navigation -->
   <script id="ai-shopping-list-data" type="application/json">{}</script>
 
   <script src="js/app.js" type="module"></script>

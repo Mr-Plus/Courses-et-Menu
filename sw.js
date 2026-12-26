@@ -1,4 +1,4 @@
-const CACHE_NAME = "mes-petites-courses-v24";
+const CACHE_NAME = "mes-petites-courses-v25";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const PRECACHE_ASSETS = [
   "./js/app.js",
   "./js/constants.js",
   "./js/pdf-print.js",
+  "./js/components/tabs.js",
   "./js/components/planner-bar.js",
   "./js/components/catalog.js",
   "./js/components/bottom-bar.js",
