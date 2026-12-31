@@ -1,3 +1,5 @@
+import { MIN_PRINT_MEAL_SLOTS } from "./constants.js";
+
 /**
  * Générateur PDF vectoriel/haute-définition autonome (100% synchrone & hors-ligne)
  * Permet d'imprimer, partager (AirPrint via feuille de partage iOS) ou enregistrer en PDF
@@ -230,10 +232,13 @@ function createA4PageCanvas(docTitle, dateSummary, sectionTitle, rightBadgeText)
 }
 
 /**
- * Génère le PDF A4 "Menu de la Semaine & Fiches Ingrédients" (toujours au moins 8 cases)
+ * Génère le PDF A4 "Menu de la Semaine & Fiches Ingrédients" (par multiples de 8 cases)
  */
 export function generateMenuPdfBytes({ selectedDishes, preparedDishIds, totalIngredientsCount, dateStr }) {
-  const totalSlots = Math.max(8, selectedDishes.length);
+  const totalSlots = Math.max(
+    MIN_PRINT_MEAL_SLOTS,
+    Math.ceil(selectedDishes.length / MIN_PRINT_MEAL_SLOTS) * MIN_PRINT_MEAL_SLOTS
+  );
   const slots = [];
   for (let i = 0; i < totalSlots; i++) {
     slots.push(selectedDishes[i] || null);

@@ -1,7 +1,7 @@
 /**
  * Composant Popup Liste de Courses & Menu de la semaine :
  * - Agrégation des ingrédients par rayon
- * - Fiches repas (toujours 8 cases minimum à l'impression PDF avec date de péremption manuelle)
+ * - Fiches repas (complétées par multiples de 8 cases à l'impression PDF avec date de péremption manuelle)
  * - Impression PC / Génération PDF native iOS & WebApp
  * - Export IA & infobulles `popover="hint"` + `interestfor`
  */
@@ -137,7 +137,11 @@ export function renderShoppingPopupContent(dom, state, savePersistedState) {
     .sort((a, b) => (catRank[a.category] || 99) - (catRank[b.category] || 99) || b.score - a.score);
 
   dom.selectedMealsCount.textContent = `${selectedDishes.length} plat${selectedDishes.length > 1 ? "s" : ""}`;
-  const blankSlotsNeeded = Math.max(0, MIN_PRINT_MEAL_SLOTS - selectedDishes.length);
+  const totalSlots = Math.max(
+    MIN_PRINT_MEAL_SLOTS,
+    Math.ceil(selectedDishes.length / MIN_PRINT_MEAL_SLOTS) * MIN_PRINT_MEAL_SLOTS
+  );
+  const blankSlotsNeeded = totalSlots - selectedDishes.length;
 
   const syncAi = () => {
     savePersistedState();

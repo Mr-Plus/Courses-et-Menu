@@ -2014,7 +2014,7 @@ dialog::backdrop {
     margin-bottom: 0.15rem;
   }
 
-  /* Cases vierges (jusqu'à 8 emplacements) pour saisie manuscrite à l'impression */
+  /* Cases vierges (complément par multiples de 8 emplacements) pour saisie manuscrite à l'impression */
   .quota-cat-blank {
     min-width: 24px;
     min-height: 22px;
