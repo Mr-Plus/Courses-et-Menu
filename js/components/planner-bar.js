@@ -7,7 +7,12 @@
  * - Bandeau d'alerte quota global
  */
 
-import { CATEGORIES_META, getEffectiveQuotas } from "../constants.js";
+import {
+  CATEGORIES_META,
+  SEASONS_META,
+  getCurrentSeason,
+  getEffectiveQuotas
+} from "../constants.js";
 
 const QUOTA_DESCRIPTIONS = {
   A: () => "À volonté",
@@ -32,6 +37,15 @@ const QUOTA_DESCRIPTIONS = {
 export function renderPlannerBar(dom, state, getSelectedCountsByCategory) {
   if (dom.customDaysValue) {
     dom.customDaysValue.textContent = `${state.targetMeals} plat${state.targetMeals > 1 ? "s" : ""}`;
+  }
+
+  if (dom.seasonSelect) {
+    const autoOpt = dom.seasonSelect.querySelector('option[value="auto"]');
+    if (autoOpt) {
+      const current = SEASONS_META[getCurrentSeason()]?.label || "";
+      autoOpt.textContent = `De saison (${current})`;
+    }
+    dom.seasonSelect.value = state.seasonFilter || "auto";
   }
 
   if (dom.strictModeCheckbox) {
@@ -124,6 +138,13 @@ export function initPlannerBarEvents(dom, state, { onStateChange, onAutoSuggest 
         state.quotaAlertMessage = "";
         onStateChange();
       }
+    });
+  }
+
+  if (dom.seasonSelect) {
+    dom.seasonSelect.addEventListener("change", (e) => {
+      state.seasonFilter = e.target.value || "auto";
+      onStateChange();
     });
   }
 

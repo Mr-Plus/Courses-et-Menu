@@ -1,15 +1,15 @@
 {
   "$schema": "https://menu-nutrition.app/schemas/recipes-db-v1.json",
   "description": "Base de données des plats de l'application Menu. Éditez ce fichier directement avant de glisser le dossier sur Netlify.",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-31",
   "recipes": [
     {
       "id": "soupe-butternut",
       "name": "Soupe butternut veloutée",
       "category": "A",
-      "score": 92,
+      "score": 91,
       "proteinLevel": "Modéré (14g/pers.)",
-      "fatSugarNote": "Très riche en fibres & bêta-carotène • Gras très bas",
+      "fatSugarNote": "Très riche en fibres & bêta-carotène • Gras faible (touche de crème)",
       "nutritionHighlight": "Courge butternut entière, pommes de terre & touche de crème",
       "rawDescription": "1 courge butternut (~1 kg) + 300 g de pommes de terre + 1 oignon + 10 cl de crème liquide (ou lait de coco) + 1 cube de bouillon de légumes",
       "ingredients": [
@@ -57,15 +57,19 @@
       "tags": [
         "Végétarien"
       ],
-      "image": "./assets/recipes/soupe-butternut.svg"
+      "image": "./assets/recipes/soupe-butternut.svg",
+      "seasons": [
+        "automne",
+        "hiver"
+      ]
     },
     {
       "id": "puree-parmentiere-chou-fleur",
       "name": "Purée parmentière de chou-fleur",
-      "category": "A",
-      "score": 90,
+      "category": "B",
+      "score": 79,
       "proteinLevel": "Élevé (34g/pers.)",
-      "fatSugarNote": "Gras faible • Sans sucres ajoutés",
+      "fatSugarNote": "Riche en légumes • Gras modéré (bœuf haché & fromage)",
       "nutritionHighlight": "Légume majoritaire (800g) & bœuf haché",
       "rawDescription": "1 chou-fleur cuit (~800 g) écrasé avec 5 cl de crème + 400 g de bœuf haché + 100 g de gruyère râpé",
       "ingredients": [
@@ -102,15 +106,19 @@
           "detail": "100 g de gruyère râpé"
         }
       ],
-      "image": "./assets/recipes/puree-parmentiere-chou-fleur.svg"
+      "image": "./assets/recipes/puree-parmentiere-chou-fleur.svg",
+      "seasons": [
+        "automne",
+        "hiver"
+      ]
     },
     {
       "id": "chili-con-carne-rapide",
       "name": "Chili con carne rapide",
       "category": "A",
-      "score": 88,
+      "score": 83,
       "proteinLevel": "Très élevé (42g/pers.)",
-      "fatSugarNote": "Riche en fibres • Gras très bas",
+      "fatSugarNote": "Riche en fibres & protéines • Gras modéré (bœuf haché)",
       "nutritionHighlight": "Duo bœuf + haricots rouges & tomate",
       "rawDescription": "500 g de bœuf haché + 1 grosse boîte de haricots rouges (500 g égouttés) + 400 g de coulis de tomate + 1 sachet d'épices à chili + 250 g de riz pour accompagner",
       "ingredients": [
@@ -161,9 +169,9 @@
       "id": "salade-carottes-rapees-complete",
       "name": "Salade de carottes râpées complète",
       "category": "A",
-      "score": 86,
+      "score": 81,
       "proteinLevel": "Bon (24g/pers.)",
-      "fatSugarNote": "Riche en fibres & bêta-carotène",
+      "fatSugarNote": "Riche en fibres & bêta-carotène • Fromage & vinaigrette",
       "nutritionHighlight": "600g de crudités + jambon & comté",
       "rawDescription": "600 g de carottes crues râpées + 200 g de dés de jambon + 150 g de comté ou emmental en cubes + vinaigrette",
       "ingredients": [
@@ -200,7 +208,12 @@
           "detail": "Assaisonnement vinaigrette"
         }
       ],
-      "image": "./assets/recipes/salade-carottes-rapees-complete.svg"
+      "image": "./assets/recipes/salade-carottes-rapees-complete.svg",
+      "seasons": [
+        "printemps",
+        "ete",
+        "automne"
+      ]
     },
     {
       "id": "petit-sale",
@@ -245,15 +258,19 @@
           "detail": "1 oignon"
         }
       ],
-      "image": "./assets/recipes/petit-sale.svg"
+      "image": "./assets/recipes/petit-sale.svg",
+      "seasons": [
+        "automne",
+        "hiver"
+      ]
     },
     {
       "id": "tomates-courgettes-farcies",
       "name": "Tomates et courgettes farcies",
-      "category": "A",
-      "score": 84,
+      "category": "B",
+      "score": 77,
       "proteinLevel": "Élevé (28g/pers.)",
-      "fatSugarNote": "Glucides complexes (blé) • Légumes variés",
+      "fatSugarNote": "Glucides complexes (blé) & légumes • Gras modéré (chair à saucisse)",
       "nutritionHighlight": "8 légumes à farcir + blé Ebly",
       "rawDescription": "4 grosses tomates à farcir + 4 courgettes rondes (ou 2 longues coupées en tronçons) + 400 g de chair à saucisse (ou bœuf haché) + 200 g de blé (type Ebly)",
       "ingredients": [
@@ -293,6 +310,10 @@
       "image": "./assets/recipes/tomates-courgettes-farcies.svg",
       "tags": [
         "Air fryer"
+      ],
+      "seasons": [
+        "printemps",
+        "ete"
       ]
     },
     {
@@ -537,6 +558,10 @@
       "image": "./assets/recipes/salade-chevre-chaud.svg",
       "tags": [
         "Air fryer"
+      ],
+      "seasons": [
+        "printemps",
+        "ete"
       ]
     },
     {
@@ -619,7 +644,11 @@
           "detail": "100 g de gruyère râpé"
         }
       ],
-      "image": "./assets/recipes/hachis-parmentier.svg"
+      "image": "./assets/recipes/hachis-parmentier.svg",
+      "seasons": [
+        "automne",
+        "hiver"
+      ]
     },
     {
       "id": "gratin-chou-fleur",
@@ -659,7 +688,11 @@
       "tags": [
         "Végétarien"
       ],
-      "image": "./assets/recipes/gratin-chou-fleur.svg"
+      "image": "./assets/recipes/gratin-chou-fleur.svg",
+      "seasons": [
+        "automne",
+        "hiver"
+      ]
     },
     {
       "id": "omelette-pdt-lardons",
@@ -813,7 +846,11 @@
       "tags": [
         "Végétarien"
       ],
-      "image": "./assets/recipes/tarte-fine-courgettes-chevre.svg"
+      "image": "./assets/recipes/tarte-fine-courgettes-chevre.svg",
+      "seasons": [
+        "printemps",
+        "ete"
+      ]
     },
     {
       "id": "lasagnes-maison",
@@ -1296,7 +1333,11 @@
           "detail": "10 cl de crème fraîche"
         }
       ],
-      "image": "./assets/recipes/tartiflette.svg"
+      "image": "./assets/recipes/tartiflette.svg",
+      "seasons": [
+        "automne",
+        "hiver"
+      ]
     },
     {
       "id": "gratin-dauphinois-express",
@@ -1352,7 +1393,11 @@
       "tags": [
         "Végétarien"
       ],
-      "image": "./assets/recipes/gratin-dauphinois-express.svg"
+      "image": "./assets/recipes/gratin-dauphinois-express.svg",
+      "seasons": [
+        "automne",
+        "hiver"
+      ]
     },
     {
       "id": "raclette",
@@ -1397,7 +1442,11 @@
           "detail": "1 bocal de cornichons"
         }
       ],
-      "image": "./assets/recipes/raclette.svg"
+      "image": "./assets/recipes/raclette.svg",
+      "seasons": [
+        "automne",
+        "hiver"
+      ]
     },
     {
       "id": "escalopes-dinde-panees-riz-tomate",
@@ -1618,6 +1667,14 @@
           "unit": "g",
           "aisle": "Épicerie Salée",
           "detail": "300 g de riz basmati"
+        },
+        {
+          "key": "sucre-miel",
+          "name": "Sucre (ou miel)",
+          "qty": 2,
+          "unit": "c. à soupe",
+          "aisle": "Épicerie Sucrée",
+          "detail": "2 c. à soupe de sucre (ou miel)"
         }
       ],
       "tags": [
@@ -1743,7 +1800,11 @@
       "tags": [
         "Cookeo"
       ],
-      "image": "./assets/recipes/cookeo-blanquette-dinde-express.svg"
+      "image": "./assets/recipes/cookeo-blanquette-dinde-express.svg",
+      "seasons": [
+        "automne",
+        "hiver"
+      ]
     },
     {
       "id": "cookeo-risotto-petits-pois-jambon",
@@ -1869,10 +1930,10 @@
     {
       "id": "cookeo-boeuf-bourguignon-carottes",
       "name": "Bourguignon de bœuf aux carottes",
-      "category": "A",
-      "score": 81,
+      "category": "B",
+      "score": 79,
       "proteinLevel": "Très élevé (41g/pers.)",
-      "fatSugarNote": "Mijoté riche en fer & fibres • Gras modéré",
+      "fatSugarNote": "Mijoté riche en fer & fibres • Gras modéré (lardons)",
       "nutritionHighlight": "600g de bœuf à braiser & 500g de carottes",
       "rawDescription": "600 g de bœuf à braiser (paleron/macreuse) + 500 g de carottes + 100 g de lardons + 1 oignon + 1 cube de bouillon",
       "ingredients": [
@@ -1920,7 +1981,11 @@
       "tags": [
         "Cookeo"
       ],
-      "image": "./assets/recipes/cookeo-boeuf-bourguignon-carottes.svg"
+      "image": "./assets/recipes/cookeo-boeuf-bourguignon-carottes.svg",
+      "seasons": [
+        "automne",
+        "hiver"
+      ]
     },
     {
       "id": "cookeo-rougail-saucisses",
@@ -2637,7 +2702,11 @@
       "tags": [
         "Cookeo"
       ],
-      "image": "./assets/recipes/cookeo-saucisses-toulouse-lentilles.svg"
+      "image": "./assets/recipes/cookeo-saucisses-toulouse-lentilles.svg",
+      "seasons": [
+        "automne",
+        "hiver"
+      ]
     },
     {
       "id": "cookeo-paella-poulet-chorizo",
@@ -2696,6 +2765,14 @@
           "unit": "cube",
           "aisle": "Épicerie Salée",
           "detail": "1 cube de bouillon"
+        },
+        {
+          "key": "epices-paella",
+          "name": "Curcuma / épices paella",
+          "qty": 1,
+          "unit": "c. à soupe",
+          "aisle": "Épicerie Salée",
+          "detail": "1 c. à soupe de curcuma ou épices paella"
         }
       ],
       "tags": [
@@ -2879,7 +2956,11 @@
       "tags": [
         "Cookeo"
       ],
-      "image": "./assets/recipes/cookeo-boeuf-carottes-pommes-de-terre.svg"
+      "image": "./assets/recipes/cookeo-boeuf-carottes-pommes-de-terre.svg",
+      "seasons": [
+        "automne",
+        "hiver"
+      ]
     },
     {
       "id": "cookeo-one-pot-chorizo-tomates-mozzarella",
@@ -3283,6 +3364,14 @@
           "unit": "cube",
           "aisle": "Épicerie Salée",
           "detail": "1 cube de bouillon"
+        },
+        {
+          "key": "paprika-doux",
+          "name": "Paprika doux",
+          "qty": 1,
+          "unit": "c. à soupe",
+          "aisle": "Épicerie Salée",
+          "detail": "1 c. à soupe de paprika doux"
         }
       ],
       "tags": [
@@ -3353,7 +3442,11 @@
       "tags": [
         "Cookeo"
       ],
-      "image": "./assets/recipes/cookeo-jardiniere-legumes-saucisses.svg"
+      "image": "./assets/recipes/cookeo-jardiniere-legumes-saucisses.svg",
+      "seasons": [
+        "automne",
+        "hiver"
+      ]
     },
     {
       "id": "nouilles-sautees-chinoises-boeuf",
@@ -3499,10 +3592,10 @@
     {
       "id": "couscous-maison",
       "name": "Couscous maison",
-      "category": "A",
-      "score": 83,
+      "category": "B",
+      "score": 78,
       "proteinLevel": "Élevé (36g/pers.)",
-      "fatSugarNote": "Riche en légumes & fibres • Pois chiches & épices",
+      "fatSugarNote": "Riche en légumes & pois chiches • Gras modéré (merguez & poulet)",
       "nutritionHighlight": "Semoule, poulet, merguez, pois chiches & légumes mijotés",
       "rawDescription": "300 g de semoule de blé + 4 pilons ou cuisses de poulet + 4 merguez + 400 g de pois chiches + 300 g de carottes + 2 courgettes + 1 oignon + 400 g de coulis de tomate + 1 cube de bouillon + 1 c. à soupe d'épices à couscous",
       "ingredients": [
@@ -3588,6 +3681,946 @@
         }
       ],
       "image": "./assets/recipes/couscous-maison.svg"
+    },
+    {
+      "id": "cookeo-orzo-epinards-poulet-citron",
+      "name": "Orzo façon risotto aux épinards & poulet citronné",
+      "category": "A",
+      "score": 87,
+      "proteinLevel": "Très élevé (36g/pers.)",
+      "fatSugarNote": "One-pot crémeux léger • Riche en fibres & vitamines",
+      "nutritionHighlight": "Poulet doré, orzo fondant, épinards & zeste de citron",
+      "rawDescription": "500 g de filets de poulet + 300 g d'orzo (langues d'oiseau) + 250 g d'épinards frais ou surgelés + 1 citron jaune + 10 cl de crème liquide + 1 cube de bouillon + 40 g de parmesan râpé",
+      "ingredients": [
+        {
+          "key": "aiguillettes-poulet",
+          "name": "Aiguillettes ou filets de poulet",
+          "qty": 500,
+          "unit": "g",
+          "aisle": "Boucherie & Volaille",
+          "detail": "500 g de filets de poulet"
+        },
+        {
+          "key": "orzo",
+          "name": "Orzo (pâtes langues d'oiseau)",
+          "qty": 300,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "300 g d'orzo"
+        },
+        {
+          "key": "epinards",
+          "name": "Épinards frais ou surgelés",
+          "qty": 250,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "250 g d'épinards"
+        },
+        {
+          "key": "citron-jaune",
+          "name": "Citron jaune",
+          "qty": 1,
+          "unit": "pièce",
+          "aisle": "Fruits & Légumes",
+          "detail": "1 citron jaune"
+        },
+        {
+          "key": "creme-liquide",
+          "name": "Crème liquide / fraîche",
+          "qty": 10,
+          "unit": "cl",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "10 cl de crème liquide"
+        },
+        {
+          "key": "bouillon-legumes",
+          "name": "Bouillon de légumes",
+          "qty": 1,
+          "unit": "cube",
+          "aisle": "Épicerie Salée",
+          "detail": "1 cube de bouillon"
+        },
+        {
+          "key": "parmesan-rape",
+          "name": "Parmesan râpé",
+          "qty": 40,
+          "unit": "g",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "40 g de parmesan râpé"
+        }
+      ],
+      "tags": [
+        "Cookeo",
+        "One-pot"
+      ],
+      "image": "./assets/recipes/cookeo-orzo-epinards-poulet-citron.svg"
+    },
+    {
+      "id": "salade-boulgour-poulet-tomates-mais",
+      "name": "Salade de boulgour, poulet grillé, tomates cerises & maïs",
+      "category": "A",
+      "score": 89,
+      "proteinLevel": "Très élevé (35g/pers.)",
+      "fatSugarNote": "Plat froid complet • Riche en fibres & gras très bas",
+      "nutritionHighlight": "Boulgour léger, poulet grillé, tomates cerises & maïs croquant",
+      "rawDescription": "250 g de boulgour + 450 g de filets de poulet + 250 g de tomates cerises + 150 g de maïs en boîte + 100 g de salade verte + 1 pot de vinaigrette",
+      "ingredients": [
+        {
+          "key": "boulgour",
+          "name": "Boulgour",
+          "qty": 250,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "250 g de boulgour"
+        },
+        {
+          "key": "aiguillettes-poulet",
+          "name": "Aiguillettes ou filets de poulet",
+          "qty": 450,
+          "unit": "g",
+          "aisle": "Boucherie & Volaille",
+          "detail": "450 g de filets de poulet"
+        },
+        {
+          "key": "tomates-cerises",
+          "name": "Tomates cerises",
+          "qty": 250,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "250 g de tomates cerises"
+        },
+        {
+          "key": "mais-boite",
+          "name": "Maïs en boîte",
+          "qty": 150,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "150 g de maïs en boîte"
+        },
+        {
+          "key": "salade-verte",
+          "name": "Salade verte / mesclun",
+          "qty": 100,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "100 g de salade verte"
+        },
+        {
+          "key": "vinaigrette",
+          "name": "Vinaigrette",
+          "qty": 1,
+          "unit": "portion",
+          "aisle": "Épicerie Salée",
+          "detail": "Vinaigrette"
+        }
+      ],
+      "tags": [],
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "image": "./assets/recipes/salade-boulgour-poulet-tomates-mais.svg"
+    },
+    {
+      "id": "wok-poulet-brocolis-carottes-nouilles",
+      "name": "Wok de poulet, brocolis, carottes & nouilles sautées",
+      "category": "A",
+      "score": 84,
+      "proteinLevel": "Très élevé (35g/pers.)",
+      "fatSugarNote": "Légumes croquants • Sauce soja douce & gras faible",
+      "nutritionHighlight": "Poulet sauté, brocolis, carottes & nouilles asiatiques",
+      "rawDescription": "500 g de filets de poulet + 300 g de nouilles chinoises + 350 g de brocolis + 250 g de carottes + 1 oignon + 4 c. à soupe de sauce soja",
+      "ingredients": [
+        {
+          "key": "aiguillettes-poulet",
+          "name": "Aiguillettes ou filets de poulet",
+          "qty": 500,
+          "unit": "g",
+          "aisle": "Boucherie & Volaille",
+          "detail": "500 g de filets de poulet"
+        },
+        {
+          "key": "nouilles-chinoises",
+          "name": "Nouilles chinoises (blé ou œufs)",
+          "qty": 300,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "300 g de nouilles chinoises"
+        },
+        {
+          "key": "brocolis",
+          "name": "Brocolis",
+          "qty": 350,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "350 g de brocolis"
+        },
+        {
+          "key": "carottes",
+          "name": "Carottes",
+          "qty": 250,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "250 g de carottes"
+        },
+        {
+          "key": "oignon",
+          "name": "Oignon",
+          "qty": 1,
+          "unit": "pièce",
+          "aisle": "Fruits & Légumes",
+          "detail": "1 oignon"
+        },
+        {
+          "key": "sauce-soja",
+          "name": "Sauce soja",
+          "qty": 4,
+          "unit": "c. à soupe",
+          "aisle": "Épicerie Salée",
+          "detail": "4 c. à soupe de sauce soja"
+        }
+      ],
+      "tags": [],
+      "image": "./assets/recipes/wok-poulet-brocolis-carottes-nouilles.svg"
+    },
+    {
+      "id": "brochettes-poulet-marine-semoule-courgettes",
+      "name": "Brochettes de poulet mariné & semoule aux courgettes",
+      "category": "A",
+      "score": 86,
+      "proteinLevel": "Très élevé (37g/pers.)",
+      "fatSugarNote": "Cuisson Air fryer sans excès d'huile • Riche en légumes",
+      "nutritionHighlight": "Poulet mariné yaourt-paprika & semoule aux courgettes",
+      "rawDescription": "550 g de filets de poulet + 1 yaourt nature + 1 c. à café de paprika doux + 2 courgettes + 250 g de semoule de blé",
+      "ingredients": [
+        {
+          "key": "aiguillettes-poulet",
+          "name": "Aiguillettes ou filets de poulet",
+          "qty": 550,
+          "unit": "g",
+          "aisle": "Boucherie & Volaille",
+          "detail": "550 g de filets de poulet"
+        },
+        {
+          "key": "yaourt-nature",
+          "name": "Yaourt nature",
+          "qty": 1,
+          "unit": "pot",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "1 yaourt nature"
+        },
+        {
+          "key": "paprika-doux",
+          "name": "Paprika doux",
+          "qty": 1,
+          "unit": "c. à café",
+          "aisle": "Épicerie Salée",
+          "detail": "1 c. à café de paprika doux"
+        },
+        {
+          "key": "courgettes",
+          "name": "Courgettes",
+          "qty": 2,
+          "unit": "pièces",
+          "aisle": "Fruits & Légumes",
+          "detail": "2 courgettes"
+        },
+        {
+          "key": "semoule-ble",
+          "name": "Semoule de blé",
+          "qty": 250,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "250 g de semoule de blé"
+        }
+      ],
+      "tags": [
+        "Air fryer"
+      ],
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "image": "./assets/recipes/brochettes-poulet-marine-semoule-courgettes.svg"
+    },
+    {
+      "id": "nuggets-poulet-maison-puree-carottes",
+      "name": "Nuggets de poulet maison & purée de carottes",
+      "category": "B",
+      "score": 77,
+      "proteinLevel": "Élevé (32g/pers.)",
+      "fatSugarNote": "Panure maison croustillante • Purée douce riche en fibres",
+      "nutritionHighlight": "Nuggets dorés à l'Air fryer & purée de carottes maison",
+      "rawDescription": "500 g de filets de poulet + 1 œuf + 80 g de chapelure + 600 g de carottes + 250 g de pommes de terre + 20 g de beurre",
+      "ingredients": [
+        {
+          "key": "aiguillettes-poulet",
+          "name": "Aiguillettes ou filets de poulet",
+          "qty": 500,
+          "unit": "g",
+          "aisle": "Boucherie & Volaille",
+          "detail": "500 g de filets de poulet"
+        },
+        {
+          "key": "oeufs",
+          "name": "Œufs",
+          "qty": 1,
+          "unit": "pièce",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "1 œuf"
+        },
+        {
+          "key": "chapelure",
+          "name": "Chapelure",
+          "qty": 80,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "80 g de chapelure"
+        },
+        {
+          "key": "carottes",
+          "name": "Carottes",
+          "qty": 600,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "600 g de carottes"
+        },
+        {
+          "key": "pommes-de-terre",
+          "name": "Pommes de terre",
+          "qty": 250,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "250 g de pommes de terre"
+        },
+        {
+          "key": "beurre",
+          "name": "Beurre",
+          "qty": 20,
+          "unit": "g",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "20 g de beurre"
+        }
+      ],
+      "tags": [
+        "Air fryer"
+      ],
+      "image": "./assets/recipes/nuggets-poulet-maison-puree-carottes.svg"
+    },
+    {
+      "id": "gnocchis-tomates-cerises-mozzarella-basilic",
+      "name": "Gnocchis poêlés aux tomates cerises, mozzarella & basilic",
+      "category": "B",
+      "score": 71,
+      "proteinLevel": "Modéré (20g/pers.)",
+      "fatSugarNote": "Plat végétarien express • Tomates fraîches & mozzarella fondante",
+      "nutritionHighlight": "Gnocchis dorés, tomates cerises rôties & billes de mozzarella",
+      "rawDescription": "600 g de gnocchis frais + 300 g de tomates cerises + 150 g de mozzarella (billes ou boule) + 1 c. à soupe d'huile d'olive + quelques feuilles de basilic",
+      "ingredients": [
+        {
+          "key": "gnocchis-frais",
+          "name": "Gnocchis frais",
+          "qty": 600,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "600 g de gnocchis frais"
+        },
+        {
+          "key": "tomates-cerises",
+          "name": "Tomates cerises",
+          "qty": 300,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "300 g de tomates cerises"
+        },
+        {
+          "key": "mozzarella",
+          "name": "Mozzarella",
+          "qty": 150,
+          "unit": "g",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "150 g de mozzarella"
+        },
+        {
+          "key": "huile-olive",
+          "name": "Huile d'olive",
+          "qty": 1,
+          "unit": "c. à soupe",
+          "aisle": "Épicerie Salée",
+          "detail": "1 c. à soupe d'huile d'olive"
+        },
+        {
+          "key": "basilic",
+          "name": "Basilic frais",
+          "qty": 1,
+          "unit": "bouquet",
+          "aisle": "Fruits & Légumes",
+          "detail": "Quelques feuilles de basilic"
+        }
+      ],
+      "tags": [
+        "Végétarien"
+      ],
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "image": "./assets/recipes/gnocchis-tomates-cerises-mozzarella-basilic.svg"
+    },
+    {
+      "id": "wraps-poulet-croustillant-salade-tomate",
+      "name": "Wraps poulet croustillant, salade & tomate",
+      "category": "B",
+      "score": 74,
+      "proteinLevel": "Élevé (30g/pers.)",
+      "fatSugarNote": "Sauce yaourt légère • Crudités fraîches & poulet Air fryer",
+      "nutritionHighlight": "Tortillas garnies de poulet croustillant, crudités & sauce yaourt",
+      "rawDescription": "4 grandes tortillas de blé + 450 g de filets de poulet + 1 œuf + 60 g de chapelure + 150 g de salade verte + 2 tomates + 1 yaourt nature + 1 c. à café de moutarde",
+      "ingredients": [
+        {
+          "key": "tortillas-ble",
+          "name": "Grandes tortillas de blé",
+          "qty": 4,
+          "unit": "pièces",
+          "aisle": "Boulangerie & Pains",
+          "detail": "4 grandes tortillas de blé"
+        },
+        {
+          "key": "aiguillettes-poulet",
+          "name": "Aiguillettes ou filets de poulet",
+          "qty": 450,
+          "unit": "g",
+          "aisle": "Boucherie & Volaille",
+          "detail": "450 g de filets de poulet"
+        },
+        {
+          "key": "oeufs",
+          "name": "Œufs",
+          "qty": 1,
+          "unit": "pièce",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "1 œuf"
+        },
+        {
+          "key": "chapelure",
+          "name": "Chapelure",
+          "qty": 60,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "60 g de chapelure"
+        },
+        {
+          "key": "salade-verte",
+          "name": "Salade verte / mesclun",
+          "qty": 150,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "150 g de salade verte"
+        },
+        {
+          "key": "tomates",
+          "name": "Tomates",
+          "qty": 2,
+          "unit": "pièces",
+          "aisle": "Fruits & Légumes",
+          "detail": "2 tomates"
+        },
+        {
+          "key": "yaourt-nature",
+          "name": "Yaourt nature",
+          "qty": 1,
+          "unit": "pot",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "1 yaourt nature"
+        },
+        {
+          "key": "moutarde-ancienne",
+          "name": "Moutarde",
+          "qty": 1,
+          "unit": "c. à café",
+          "aisle": "Épicerie Salée",
+          "detail": "1 c. à café de moutarde"
+        }
+      ],
+      "tags": [
+        "Air fryer"
+      ],
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "image": "./assets/recipes/wraps-poulet-croustillant-salade-tomate.svg"
+    },
+    {
+      "id": "salade-tiede-lentilles-oeufs-lardons-carottes",
+      "name": "Salade tiède de lentilles vertes, œufs mollets, lardons & carottes",
+      "category": "B",
+      "score": 75,
+      "proteinLevel": "Élevé (29g/pers.)",
+      "fatSugarNote": "Riche en fibres & fer • Lardons en quantité modérée",
+      "nutritionHighlight": "Lentilles vertes tièdes, œufs mollets fondants & carottes",
+      "rawDescription": "350 g de lentilles vertes + 4 œufs + 120 g de lardons + 250 g de carottes + 1 oignon + vinaigrette",
+      "ingredients": [
+        {
+          "key": "lentilles-vertes",
+          "name": "Lentilles vertes",
+          "qty": 350,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "350 g de lentilles vertes"
+        },
+        {
+          "key": "oeufs",
+          "name": "Œufs",
+          "qty": 4,
+          "unit": "pièces",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "4 œufs"
+        },
+        {
+          "key": "lardons",
+          "name": "Lardons",
+          "qty": 120,
+          "unit": "g",
+          "aisle": "Charcuterie & Traiteur",
+          "detail": "120 g de lardons"
+        },
+        {
+          "key": "carottes",
+          "name": "Carottes",
+          "qty": 250,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "250 g de carottes"
+        },
+        {
+          "key": "oignon",
+          "name": "Oignon",
+          "qty": 1,
+          "unit": "pièce",
+          "aisle": "Fruits & Légumes",
+          "detail": "1 oignon"
+        },
+        {
+          "key": "vinaigrette",
+          "name": "Vinaigrette",
+          "qty": 1,
+          "unit": "portion",
+          "aisle": "Épicerie Salée",
+          "detail": "Vinaigrette"
+        }
+      ],
+      "tags": [],
+      "seasons": [
+        "automne",
+        "hiver",
+        "printemps"
+      ],
+      "image": "./assets/recipes/salade-tiede-lentilles-oeufs-lardons-carottes.svg"
+    },
+    {
+      "id": "omelette-epinards-pdt-emmental",
+      "name": "Omelette aux épinards, pommes de terre & emmental",
+      "category": "B",
+      "score": 76,
+      "proteinLevel": "Bon (24g/pers.)",
+      "fatSugarNote": "Végétarien complet • Riche en fer & protéines d'œufs",
+      "nutritionHighlight": "Œufs battus, épinards fondants, pommes de terre & emmental",
+      "rawDescription": "8 œufs + 400 g de pommes de terre + 250 g d'épinards frais ou surgelés + 80 g de gruyère ou emmental râpé",
+      "ingredients": [
+        {
+          "key": "oeufs",
+          "name": "Œufs",
+          "qty": 8,
+          "unit": "pièces",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "8 œufs"
+        },
+        {
+          "key": "pommes-de-terre",
+          "name": "Pommes de terre",
+          "qty": 400,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "400 g de pommes de terre"
+        },
+        {
+          "key": "epinards",
+          "name": "Épinards frais ou surgelés",
+          "qty": 250,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "250 g d'épinards"
+        },
+        {
+          "key": "gruyere-rape",
+          "name": "Gruyère / Emmental râpé",
+          "qty": 80,
+          "unit": "g",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "80 g d'emmental râpé"
+        }
+      ],
+      "tags": [
+        "Végétarien"
+      ],
+      "image": "./assets/recipes/omelette-epinards-pdt-emmental.svg"
+    },
+    {
+      "id": "pates-pesto-poulet-tomates-cerises",
+      "name": "Pâtes au pesto, poulet rôti & tomates cerises",
+      "category": "C",
+      "score": 61,
+      "proteinLevel": "Élevé (32g/pers.)",
+      "fatSugarNote": "Sauce pesto plus riche en lipides • Bon apport protéique",
+      "nutritionHighlight": "Penne au pesto vert, poulet doré & tomates cerises",
+      "rawDescription": "350 g de penne + 450 g de filets de poulet + 1 pot de pesto vert (130 g) + 250 g de tomates cerises + 40 g de parmesan râpé",
+      "ingredients": [
+        {
+          "key": "pates-courtes",
+          "name": "Pâtes (macaroni ou penne)",
+          "qty": 350,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "350 g de penne"
+        },
+        {
+          "key": "aiguillettes-poulet",
+          "name": "Aiguillettes ou filets de poulet",
+          "qty": 450,
+          "unit": "g",
+          "aisle": "Boucherie & Volaille",
+          "detail": "450 g de filets de poulet"
+        },
+        {
+          "key": "pesto-vert",
+          "name": "Pesto vert (basilic)",
+          "qty": 1,
+          "unit": "pot (~130 g)",
+          "aisle": "Épicerie Salée",
+          "detail": "1 pot de pesto vert"
+        },
+        {
+          "key": "tomates-cerises",
+          "name": "Tomates cerises",
+          "qty": 250,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "250 g de tomates cerises"
+        },
+        {
+          "key": "parmesan-rape",
+          "name": "Parmesan râpé",
+          "qty": 40,
+          "unit": "g",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "40 g de parmesan râpé"
+        }
+      ],
+      "tags": [],
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "image": "./assets/recipes/pates-pesto-poulet-tomates-cerises.svg"
+    },
+    {
+      "id": "gratin-courgettes-jambon-riz",
+      "name": "Gratin de courgettes, jambon & riz",
+      "category": "C",
+      "score": 60,
+      "proteinLevel": "Bon (23g/pers.)",
+      "fatSugarNote": "Gratin familial doux • Crème & fromage modérés",
+      "nutritionHighlight": "Courgettes fondantes, riz, dés de jambon & croûte dorée",
+      "rawDescription": "3 courgettes (~600 g) + 250 g de riz blanc + 200 g de dés de jambon + 20 cl de crème liquide + 120 g de gruyère râpé",
+      "ingredients": [
+        {
+          "key": "courgettes",
+          "name": "Courgettes",
+          "qty": 3,
+          "unit": "pièces",
+          "aisle": "Fruits & Légumes",
+          "detail": "3 courgettes"
+        },
+        {
+          "key": "riz",
+          "name": "Riz (blanc ou basmati)",
+          "qty": 250,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "250 g de riz blanc"
+        },
+        {
+          "key": "des-jambon",
+          "name": "Dés de jambon",
+          "qty": 200,
+          "unit": "g",
+          "aisle": "Charcuterie & Traiteur",
+          "detail": "200 g de dés de jambon"
+        },
+        {
+          "key": "creme-liquide",
+          "name": "Crème liquide / fraîche",
+          "qty": 20,
+          "unit": "cl",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "20 cl de crème liquide"
+        },
+        {
+          "key": "gruyere-rape",
+          "name": "Gruyère / Emmental râpé",
+          "qty": 120,
+          "unit": "g",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "120 g d'emmental râpé"
+        }
+      ],
+      "tags": [],
+      "seasons": [
+        "printemps",
+        "ete"
+      ],
+      "image": "./assets/recipes/gratin-courgettes-jambon-riz.svg"
+    },
+    {
+      "id": "feuillete-jambon-fromage-salade",
+      "name": "Feuilleté jambon-fromage & salade verte",
+      "category": "D",
+      "score": 42,
+      "proteinLevel": "Modéré (19g/pers.)",
+      "fatSugarNote": "Pâte feuilletée riche en lipides • Accompagné de salade verte",
+      "nutritionHighlight": "Feuilleté croustillant à l'Air fryer, jambon & fromage fondant",
+      "rawDescription": "1 pâte feuilletée + 4 tranches de jambon blanc + 150 g de gruyère râpé + 1 œuf (dorure) + 150 g de salade verte + vinaigrette",
+      "ingredients": [
+        {
+          "key": "pate-feuilletee",
+          "name": "Grande pâte feuilletée",
+          "qty": 1,
+          "unit": "rouleau",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "1 pâte feuilletée"
+        },
+        {
+          "key": "jambon-blanc",
+          "name": "Tranches de jambon blanc",
+          "qty": 4,
+          "unit": "tranches",
+          "aisle": "Charcuterie & Traiteur",
+          "detail": "4 tranches de jambon blanc"
+        },
+        {
+          "key": "gruyere-rape",
+          "name": "Gruyère / Emmental râpé",
+          "qty": 150,
+          "unit": "g",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "150 g d'emmental râpé"
+        },
+        {
+          "key": "oeufs",
+          "name": "Œufs",
+          "qty": 1,
+          "unit": "pièce",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "1 œuf pour dorure"
+        },
+        {
+          "key": "salade-verte",
+          "name": "Salade verte / mesclun",
+          "qty": 150,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "150 g de salade verte"
+        },
+        {
+          "key": "vinaigrette",
+          "name": "Vinaigrette",
+          "qty": 1,
+          "unit": "portion",
+          "aisle": "Épicerie Salée",
+          "detail": "Vinaigrette"
+        }
+      ],
+      "tags": [
+        "Air fryer"
+      ],
+      "image": "./assets/recipes/feuillete-jambon-fromage-salade.svg"
+    },
+    {
+      "id": "hachis-parmentier-poulet-puree-carottes",
+      "name": "Hachis parmentier de poulet & purée carottes/pommes de terre",
+      "category": "B",
+      "score": 78,
+      "proteinLevel": "Élevé (33g/pers.)",
+      "fatSugarNote": "Plus léger que le bœuf • Doux & très apprécié des enfants",
+      "nutritionHighlight": "Poulet haché fondant sous une purée orangée carottes-pommes de terre",
+      "rawDescription": "500 g de filets de poulet (hachés ou émincés fin) + 500 g de pommes de terre + 400 g de carottes + 1 oignon + 10 cl de lait + 80 g de gruyère râpé",
+      "ingredients": [
+        {
+          "key": "aiguillettes-poulet",
+          "name": "Aiguillettes ou filets de poulet",
+          "qty": 500,
+          "unit": "g",
+          "aisle": "Boucherie & Volaille",
+          "detail": "500 g de filets de poulet"
+        },
+        {
+          "key": "pommes-de-terre",
+          "name": "Pommes de terre",
+          "qty": 500,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "500 g de pommes de terre"
+        },
+        {
+          "key": "carottes",
+          "name": "Carottes",
+          "qty": 400,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "400 g de carottes"
+        },
+        {
+          "key": "oignon",
+          "name": "Oignon",
+          "qty": 1,
+          "unit": "pièce",
+          "aisle": "Fruits & Légumes",
+          "detail": "1 oignon"
+        },
+        {
+          "key": "lait",
+          "name": "Lait demi-écrémé",
+          "qty": 10,
+          "unit": "cl",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "10 cl de lait"
+        },
+        {
+          "key": "gruyere-rape",
+          "name": "Gruyère / Emmental râpé",
+          "qty": 80,
+          "unit": "g",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "80 g d'emmental râpé"
+        }
+      ],
+      "tags": [],
+      "seasons": [
+        "automne",
+        "hiver"
+      ],
+      "image": "./assets/recipes/hachis-parmentier-poulet-puree-carottes.svg"
+    },
+    {
+      "id": "jambon-puree-petits-pois",
+      "name": "Jambon-purée maison & petits pois",
+      "category": "B",
+      "score": 73,
+      "proteinLevel": "Bon (24g/pers.)",
+      "fatSugarNote": "Classique simple & rassasiant • Petits pois pour les fibres",
+      "nutritionHighlight": "Purée maison au lait, jambon blanc & petits pois fondants",
+      "rawDescription": "4 tranches de jambon blanc + 800 g de pommes de terre + 250 g de petits pois cuits + 15 cl de lait + 25 g de beurre",
+      "ingredients": [
+        {
+          "key": "jambon-blanc",
+          "name": "Tranches de jambon blanc",
+          "qty": 4,
+          "unit": "tranches",
+          "aisle": "Charcuterie & Traiteur",
+          "detail": "4 tranches de jambon blanc"
+        },
+        {
+          "key": "pommes-de-terre",
+          "name": "Pommes de terre",
+          "qty": 800,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "800 g de pommes de terre"
+        },
+        {
+          "key": "petits-pois",
+          "name": "Petits pois cuits",
+          "qty": 250,
+          "unit": "g",
+          "aisle": "Épicerie Salée",
+          "detail": "250 g de petits pois"
+        },
+        {
+          "key": "lait",
+          "name": "Lait demi-écrémé",
+          "qty": 15,
+          "unit": "cl",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "15 cl de lait"
+        },
+        {
+          "key": "beurre",
+          "name": "Beurre",
+          "qty": 25,
+          "unit": "g",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "25 g de beurre"
+        }
+      ],
+      "tags": [],
+      "image": "./assets/recipes/jambon-puree-petits-pois.svg"
+    },
+    {
+      "id": "oeufs-coque-mouillettes-salade",
+      "name": "Œufs à la coque, mouillettes & salade",
+      "category": "B",
+      "score": 72,
+      "proteinLevel": "Modéré (20g/pers.)",
+      "fatSugarNote": "Repas végétarien léger • Simple & apprécié des enfants",
+      "nutritionHighlight": "Œufs à la coque, mouillettes beurrées & petite salade verte",
+      "rawDescription": "8 œufs + 1 baguette (ou pain de campagne) + 25 g de beurre + 150 g de salade verte + vinaigrette",
+      "ingredients": [
+        {
+          "key": "oeufs",
+          "name": "Œufs",
+          "qty": 8,
+          "unit": "pièces",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "8 œufs"
+        },
+        {
+          "key": "baguette-pain",
+          "name": "Baguette / pain de campagne",
+          "qty": 1,
+          "unit": "pièce",
+          "aisle": "Boulangerie & Pains",
+          "detail": "1 baguette pour mouillettes"
+        },
+        {
+          "key": "beurre",
+          "name": "Beurre",
+          "qty": 25,
+          "unit": "g",
+          "aisle": "Crèmerie & Fromages",
+          "detail": "25 g de beurre"
+        },
+        {
+          "key": "salade-verte",
+          "name": "Salade verte / mesclun",
+          "qty": 150,
+          "unit": "g",
+          "aisle": "Fruits & Légumes",
+          "detail": "150 g de salade verte"
+        },
+        {
+          "key": "vinaigrette",
+          "name": "Vinaigrette",
+          "qty": 1,
+          "unit": "portion",
+          "aisle": "Épicerie Salée",
+          "detail": "Vinaigrette"
+        }
+      ],
+      "tags": [
+        "Végétarien"
+      ],
+      "image": "./assets/recipes/oeufs-coque-mouillettes-salade.svg"
     }
   ]
 }

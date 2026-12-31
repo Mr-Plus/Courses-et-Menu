@@ -49,9 +49,9 @@
         <div>
           <div class="brand-title-row">
             <h1 class="brand-title">Courses &amp; Menu</h1>
-            <span id="app-version" class="app-version-badge">v30</span>
+            <span id="app-version" class="app-version-badge">v31</span>
           </div>
-          <p class="brand-subtitle"><span id="total-dishes-count">65</span> plats pour votre menu équilibré</p>
+          <p class="brand-subtitle"><span id="total-dishes-count">80</span> plats pour votre menu équilibré</p>
         </div>
       </div>
 
@@ -169,11 +169,12 @@
                 <button type="button" class="search-chip search-chip-tag" data-filter="TAG:Cookeo" aria-pressed="false">Cookeo</button>
                 <button type="button" class="search-chip search-chip-tag" data-filter="TAG:One-pot" aria-pressed="false">One-pot</button>
                 <button type="button" class="search-chip search-chip-tag" data-filter="TAG:Air fryer" aria-pressed="false">Air fryer</button>
+                <button type="button" class="search-chip search-chip-season" data-filter="SEASON:CURRENT" aria-pressed="false">De saison</button>
               </div>
             </search>
 
             <div class="search-results-meta">
-              <span id="search-results-count" class="count-tag">65 plats</span>
+              <span id="search-results-count" class="count-tag">80 plats</span>
             </div>
 
             <div id="search-results-container" class="dishes-grid">
@@ -196,7 +197,7 @@
                 </div>
               </div>
 
-              <div class="planner-meals-row planner-meals-single">
+              <div class="planner-meals-row">
                 <div class="stepper-field">
                   <span class="stepper-field-label">Nombre de plats</span>
                   <div class="custom-days-stepper" role="group" aria-label="Ajuster le nombre de plats">
@@ -208,6 +209,18 @@
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-xs" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     </button>
                   </div>
+                </div>
+
+                <div class="stepper-field">
+                  <label class="stepper-field-label" for="season-select">Saison</label>
+                  <select id="season-select" class="season-select" aria-label="Filtrer par saison">
+                    <option value="auto">De saison (auto)</option>
+                    <option value="printemps">Printemps</option>
+                    <option value="ete">Été</option>
+                    <option value="automne">Automne</option>
+                    <option value="hiver">Hiver</option>
+                    <option value="all">Toutes saisons</option>
+                  </select>
                 </div>
               </div>
 

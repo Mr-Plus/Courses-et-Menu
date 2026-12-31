@@ -2,9 +2,47 @@
  * Constantes métier, métadonnées nutritionnelles et utilitaires purs.
  */
 
-export const APP_VERSION = "v30";
+export const APP_VERSION = "v31";
 export const STORAGE_KEY = "mes-petites-courses-state-v1";
 export const MIN_PRINT_MEAL_SLOTS = 8;
+
+export const SEASONS_META = {
+  printemps: { code: "printemps", label: "Printemps", shortLabel: "Printemps" },
+  ete: { code: "ete", label: "Été", shortLabel: "Été" },
+  automne: { code: "automne", label: "Automne", shortLabel: "Automne" },
+  hiver: { code: "hiver", label: "Hiver", shortLabel: "Hiver" }
+};
+
+export const VALID_SEASONS = Object.keys(SEASONS_META);
+
+/**
+ * Retourne la saison météorologique courante selon le mois (hémisphère nord).
+ */
+export function getCurrentSeason(date = new Date()) {
+  const month = date.getMonth() + 1; // 1..12
+  if (month >= 3 && month <= 5) return "printemps";
+  if (month >= 6 && month <= 8) return "ete";
+  if (month >= 9 && month <= 11) return "automne";
+  return "hiver";
+}
+
+/**
+ * Retourne la saison active : `null` si toutes saisons, sinon printemps/ete/automne/hiver.
+ */
+export function getEffectiveSeason(seasonFilter) {
+  if (!seasonFilter || seasonFilter === "auto") return getCurrentSeason();
+  if (seasonFilter === "all") return null;
+  return VALID_SEASONS.includes(seasonFilter) ? seasonFilter : getCurrentSeason();
+}
+
+/**
+ * Indique si une recette est adaptée à la saison donnée (`seasons` vide/absent = toute l'année).
+ */
+export function isDishInSeason(dish, seasonCode) {
+  if (!seasonCode) return true;
+  if (!Array.isArray(dish.seasons) || dish.seasons.length === 0) return true;
+  return dish.seasons.includes(seasonCode);
+}
 
 export const CATEGORIES_META = {
   A: {
@@ -110,6 +148,9 @@ export function normalizeRecipe(raw) {
     ingredients.map((i) => `${i.qty} ${i.unit} de ${i.name.toLowerCase()}`).join(" + ");
 
   const tags = Array.isArray(raw.tags) ? raw.tags.map(String) : [];
+  const seasons = Array.isArray(raw.seasons)
+    ? raw.seasons.map((s) => String(s).toLowerCase()).filter((s) => VALID_SEASONS.includes(s))
+    : [];
   const nutritionHighlight = raw.nutritionHighlight || name;
   const searchText = normalizeSearchText(
     [name, rawDescription, nutritionHighlight, ...tags, ...ingredients.map((i) => i.name)].join(" ")
@@ -127,6 +168,7 @@ export function normalizeRecipe(raw) {
     searchText,
     image: raw.image ? String(raw.image).trim() : "",
     tags,
+    seasons,
     ingredients
   };
 }

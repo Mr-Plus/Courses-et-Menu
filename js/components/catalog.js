@@ -6,7 +6,14 @@
  * - Cartes recette horizontales : visuel à gauche + contenu à droite
  */
 
-import { CATEGORIES_META, getEffectiveQuotas, normalizeSearchText } from "../constants.js";
+import {
+  CATEGORIES_META,
+  SEASONS_META,
+  getEffectiveQuotas,
+  getEffectiveSeason,
+  isDishInSeason,
+  normalizeSearchText
+} from "../constants.js";
 
 const INFINITY_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="icon-xs" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>`;
 
@@ -89,8 +96,12 @@ function enhanceSearchTagChips(dom) {
   });
 }
 
-function renderDishCardHtml(dish, { isSelected, isLocked, showCategoryBadge = false }) {
+function renderDishCardHtml(
+  dish,
+  { isSelected, isLocked, showCategoryBadge = false, activeSeason = null }
+) {
   const tags = Array.isArray(dish.tags) ? dish.tags : [];
+  const offSeason = Boolean(activeSeason && !isDishInSeason(dish, activeSeason));
   const tagsHtml = tags.length
     ? `<div class="dish-card-tags">${tags
         .map((tag) => {
@@ -101,6 +112,9 @@ function renderDishCardHtml(dish, { isSelected, isLocked, showCategoryBadge = fa
           return `<span class="dish-tag dish-appliance-tag">${tag}</span>`;
         })
         .join("")}</div>`
+    : "";
+  const offSeasonHtml = offSeason
+    ? `<span class="dish-season-badge" title="Recette plutôt pour une autre saison">Hors saison</span>`
     : "";
 
   const noteItems = String(dish.fatSugarNote || "")
@@ -132,7 +146,7 @@ function renderDishCardHtml(dish, { isSelected, isLocked, showCategoryBadge = fa
   return `
     <button
       type="button"
-      class="dish-card dish-card-horizontal ${isSelected ? "is-selected" : ""} ${isLocked ? "is-quota-locked" : ""}"
+      class="dish-card dish-card-horizontal ${isSelected ? "is-selected" : ""} ${isLocked ? "is-quota-locked" : ""} ${offSeason ? "is-off-season" : ""}"
       data-dish-id="${dish.id}"
       aria-pressed="${isSelected}"
     >
@@ -153,6 +167,7 @@ function renderDishCardHtml(dish, { isSelected, isLocked, showCategoryBadge = fa
       <div class="dish-card-content">
         <span class="dish-title">${dish.name}</span>
         ${macrosListHtml}
+        ${offSeasonHtml}
       </div>
 
       <div class="dish-card-aside">
@@ -182,11 +197,17 @@ function renderCategoryTabPanel(catCode, dom, state, quotas, counts) {
     ? `${current} sélectionné${current > 1 ? "s" : ""}, illimité`
     : `${current} sur ${q.max} max conseillé`;
 
+  const activeSeason = getEffectiveSeason(state.seasonFilter);
   const cardsHtml = dishesInCat
     .map((dish) => {
       const isSelected = state.selectedDishIds.has(dish.id);
       const isLocked = state.strictQuotas && !isSelected && isCategoryFull;
-      return renderDishCardHtml(dish, { isSelected, isLocked, showCategoryBadge: false });
+      return renderDishCardHtml(dish, {
+        isSelected,
+        isLocked,
+        showCategoryBadge: false,
+        activeSeason
+      });
     })
     .join("");
 
@@ -219,10 +240,20 @@ function renderSearchPanel(dom, state, quotas, counts) {
 
   const query = normalizeSearchText(state.searchQuery.trim());
   const isTagFilter = state.activeFilter.startsWith("TAG:");
+  const isSeasonFilter = state.activeFilter === "SEASON:CURRENT";
   const activeTag = isTagFilter ? state.activeFilter.slice(4) : null;
+  const activeSeason = getEffectiveSeason(state.seasonFilter);
 
   const filtered = state.dishes.filter((dish) => {
-    if (!isTagFilter && state.activeFilter !== "ALL" && dish.category !== state.activeFilter) {
+    if (
+      !isTagFilter &&
+      !isSeasonFilter &&
+      state.activeFilter !== "ALL" &&
+      dish.category !== state.activeFilter
+    ) {
+      return false;
+    }
+    if (isSeasonFilter && !isDishInSeason(dish, activeSeason || getEffectiveSeason("auto"))) {
       return false;
     }
     if (activeTag && (!Array.isArray(dish.tags) || !dish.tags.includes(activeTag))) {
@@ -255,13 +286,26 @@ function renderSearchPanel(dom, state, quotas, counts) {
     return;
   }
 
+  if (dom.searchFilterChips) {
+    const seasonChip = dom.searchFilterChips.querySelector('[data-filter="SEASON:CURRENT"]');
+    if (seasonChip) {
+      const seasonLabel = SEASONS_META[activeSeason || getEffectiveSeason("auto")]?.shortLabel;
+      seasonChip.textContent = seasonLabel ? `De saison · ${seasonLabel}` : "De saison";
+    }
+  }
+
   dom.searchResultsContainer.innerHTML = filtered
     .map((dish) => {
       const isSelected = state.selectedDishIds.has(dish.id);
       const q = quotas[dish.category];
       const isCategoryFull = Number.isFinite(q.max) && counts[dish.category] >= q.max;
       const isLocked = state.strictQuotas && !isSelected && isCategoryFull;
-      return renderDishCardHtml(dish, { isSelected, isLocked, showCategoryBadge: false });
+      return renderDishCardHtml(dish, {
+        isSelected,
+        isLocked,
+        showCategoryBadge: false,
+        activeSeason
+      });
     })
     .join("");
 }
@@ -291,11 +335,17 @@ function renderSettingsSelectedList(dom, state) {
   const hasAnyTag = selectedDishes.some((d) => Array.isArray(d.tags) && d.tags.length > 0);
   const legendHtml = hasAnyTag ? renderTagsLegendHtml({ spanGrid: true }) : "";
 
+  const activeSeason = getEffectiveSeason(state.seasonFilter);
   dom.settingsSelectedList.innerHTML =
     legendHtml +
     selectedDishes
       .map((dish) =>
-        renderDishCardHtml(dish, { isSelected: true, isLocked: false, showCategoryBadge: false })
+        renderDishCardHtml(dish, {
+          isSelected: true,
+          isLocked: false,
+          showCategoryBadge: false,
+          activeSeason
+        })
       )
       .join("");
 }

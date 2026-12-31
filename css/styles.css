@@ -2926,3 +2926,52 @@ dialog::backdrop {
     font-size: 0.9rem;
   }
 }
+
+/* ---- Saisonnalité ---- */
+.season-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  border: 1.5px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #1f2937);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.season-select:focus-visible {
+  outline: 2px solid #dc2626;
+  outline-offset: 2px;
+}
+
+.search-chip-season.is-selected {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.dish-card.is-off-season {
+  opacity: 0.74;
+}
+
+.dish-card.is-off-season:hover,
+.dish-card.is-off-season:focus-visible,
+.dish-card.is-off-season.is-selected {
+  opacity: 1;
+}
+
+.dish-season-badge {
+  display: inline-block;
+  margin-top: 0.3rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  width: fit-content;
+}

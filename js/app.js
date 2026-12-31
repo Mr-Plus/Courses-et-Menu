@@ -4,7 +4,15 @@
  * la navigation par onglets (A / B / C / D / Recherche / Choix & Quotas) et les composants.
  */
 
-import { APP_VERSION, STORAGE_KEY, getEffectiveQuotas, normalizeRecipe } from "./constants.js";
+import {
+  APP_VERSION,
+  STORAGE_KEY,
+  VALID_SEASONS,
+  getEffectiveQuotas,
+  getEffectiveSeason,
+  isDishInSeason,
+  normalizeRecipe
+} from "./constants.js";
 import { initTabsEvents } from "./components/tabs.js";
 import { initPlannerBarEvents, renderPlannerBar } from "./components/planner-bar.js";
 import { initCatalogEvents, renderCatalog } from "./components/catalog.js";
@@ -19,6 +27,7 @@ import { initPwaInstall } from "./components/pwa-install.js";
 const state = {
   activeTab: "settings",
   targetMeals: 4,
+  seasonFilter: "auto",
   strictQuotas: true,
   customQuotas: { A: null, B: 3, C: 1, D: 1 },
   activeFilter: "ALL",
@@ -58,6 +67,7 @@ const dom = {
   customDaysValue: document.getElementById("custom-days-value"),
   btnDaysMinus: document.getElementById("btn-days-minus"),
   btnDaysPlus: document.getElementById("btn-days-plus"),
+  seasonSelect: document.getElementById("season-select"),
   strictModeCheckbox: document.getElementById("strict-mode-checkbox"),
   quotasDetailsMeals: document.getElementById("quotas-details-meals"),
   quotasDetailsGrid: document.getElementById("quotas-details-grid"),
@@ -91,6 +101,13 @@ function loadPersistedState() {
     if (Number.isFinite(Number(saved.targetMeals)) && saved.targetMeals >= 1) {
       state.targetMeals = Number(saved.targetMeals);
     }
+    if (
+      saved.seasonFilter === "auto" ||
+      saved.seasonFilter === "all" ||
+      VALID_SEASONS.includes(saved.seasonFilter)
+    ) {
+      state.seasonFilter = saved.seasonFilter;
+    }
     if (typeof saved.strictQuotas === "boolean") {
       state.strictQuotas = saved.strictQuotas;
     }
@@ -122,6 +139,7 @@ function savePersistedState() {
       STORAGE_KEY,
       JSON.stringify({
         targetMeals: state.targetMeals,
+        seasonFilter: state.seasonFilter,
         strictQuotas: state.strictQuotas,
         customQuotas: state.customQuotas,
         selectedDishIds: Array.from(state.selectedDishIds),
@@ -154,7 +172,17 @@ function renderAll() {
 function autoSuggestBalancedMenu() {
   const target = state.targetMeals;
   const quotas = getEffectiveQuotas(state);
-  const pickRandom = (arr, count) => [...arr].sort(() => Math.random() - 0.5).slice(0, count);
+  const activeSeason = getEffectiveSeason(state.seasonFilter);
+  const pickRandom = (arr, count) => {
+    if (count <= 0) return [];
+    const inSeason = activeSeason ? arr.filter((d) => isDishInSeason(d, activeSeason)) : arr;
+    const pool = [...inSeason].sort(() => Math.random() - 0.5);
+    if (pool.length >= count) return pool.slice(0, count);
+    const extra = arr
+      .filter((d) => !inSeason.includes(d))
+      .sort(() => Math.random() - 0.5);
+    return [...pool, ...extra].slice(0, count);
+  };
 
   const dishesA = state.dishes.filter((d) => d.category === "A");
   const dishesB = state.dishes.filter((d) => d.category === "B");
